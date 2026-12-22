@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, maximum-scale=1.0, user-scalable=no">
+<title>SK Greens - Plant Stock & Sales</title>
+<meta name="theme-color" content="#1b5e20">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="SK Greens">
+<meta name="application-name" content="SK Greens">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' rx='96' fill='%231b5e20'/%3E%3Cpath d='M256 96c-90 40-130 120-100 210 30 90 120 110 200 60 60-40 70-130 20-200-30-40-70-60-120-70z' fill='%2366bb6a'/%3E%3Cpath d='M256 420V230M256 300c-30-20-50-50-60-80M256 340c30-20 50-50 60-80' stroke='%231b5e20' stroke-width='18' fill='none' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="apple-touch-icon" id="appleIcon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Crect width='512' height='512' fill='%231b5e20'/%3E%3Cpath d='M256 96c-90 40-130 120-100 210 30 90 120 110 200 60 60-40 70-130 20-200-30-40-70-60-120-70z' fill='%2366bb6a'/%3E%3C/svg%3E">
+<link rel="manifest" id="manifestLink" href="data:application/manifest+json,%7B%22name%22%3A%22SK%20Greens%22%2C%22short_name%22%3A%22SK%20Greens%22%2C%22start_url%22%3A%22.%2F%22%2C%22display%22%3A%22standalone%22%7D">
+<style>
+:root{--primary:#1b5e20;--secondary:#2e7d32;--light-green:#e8f5e9;--accent:#0277bd;--danger:#c62828;--purple:#6a1b9a;--bg:#f4f7f5;--sat:env(safe-area-inset-top,0px);--sab:env(safe-area-inset-bottom,0px)}
+*{-webkit-tap-highlight-color:transparent}
+html{-webkit-text-size-adjust:100%}
+body{font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;background:var(--bg);margin:0;padding:calc(10px + var(--sat)) 12px calc(20px + var(--sab));color:#263238;overscroll-behavior-y:none}
+.header{background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff;padding:14px;border-radius:14px;text-align:center;margin-bottom:10px;box-shadow:0 3px 8px rgba(0,0,0,.15)}
+.header h2{margin:0;font-size:18px}
+.header p.sub{margin:4px 0 0;font-size:12px;color:#c8e6c9;font-weight:600}
+.header p.addr{margin:6px 0 0;font-size:10.5px;line-height:1.4}
+.live-clock{display:inline-block;margin-top:8px;background:rgba(255,255,255,.18);padding:4px 12px;border-radius:999px;font-size:11.5px;font-weight:700;letter-spacing:.3px}
+.install-banner{display:none;background:#fff8e1;border:1px solid #ffe082;border-radius:12px;padding:10px 12px;margin-bottom:10px;font-size:12.5px;color:#5d4037}
+.install-banner.show{display:block}
+.install-banner b{display:block;margin-bottom:6px}
+.ib-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.ib-btn{flex:1;min-width:110px;min-height:42px;border:none;border-radius:10px;font-weight:700;font-size:13px;cursor:pointer;font-family:inherit}
+.ib-install{background:var(--secondary);color:#fff;display:none}
+.ib-guide{background:#fff;color:#5d4037;border:1px solid #ffca28}
+.ib-close{background:transparent;color:#8d6e63;border:1px solid #d7ccc8}
+.modal-bg{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:500;align-items:center;justify-content:center;padding:16px}
+.modal-bg.show{display:flex}
+.modal{background:#fff;border-radius:16px;padding:18px;max-width:420px;width:100%;max-height:85vh;overflow-y:auto}
+.modal h3{margin:0 0 10px;color:var(--primary);font-size:17px}
+.modal h4{margin:14px 0 6px;font-size:14px;color:#37474f}
+.modal ol{margin:0;padding-left:20px;font-size:13.5px;line-height:1.6}
+.status{display:flex;justify-content:space-between;gap:6px;font-size:11px;font-weight:700;margin-bottom:10px}
+.status span{flex:1;text-align:center;background:#fff;border-radius:8px;padding:5px 4px;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.ok{color:#1b5e20}.bad{color:#c62828}
+.menu-bar{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;background:#fff;padding:7px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.1);margin-bottom:14px;position:sticky;top:calc(4px + var(--sat));z-index:100}
+.menu-btn{padding:9px 2px;min-height:46px;border:1.5px solid #cfd8dc;border-radius:10px;background:#f9fbf9;color:#263238;font-weight:700;font-size:10.5px;cursor:pointer;line-height:1.2;font-family:inherit}
+.menu-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.page-section{display:none}.page-section.active{display:block}
+.summary-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-bottom:14px}
+.sum-card{background:#fff;padding:12px 10px;border-radius:12px;text-align:center;box-shadow:0 2px 5px rgba(0,0,0,.08);border-bottom:4px solid var(--secondary)}
+.sum-card.info{border-bottom-color:var(--accent)}.sum-card.wait{border-bottom-color:var(--purple)}.sum-card.rej{border-bottom-color:var(--danger)}.sum-card.growth{border-bottom-color:#00897b}
+.sum-val{font-size:14.5px;font-weight:700;color:var(--primary);line-height:1.35;word-break:break-word}
+.sum-card.info .sum-val{color:var(--accent)}.sum-card.wait .sum-val{color:var(--purple)}.sum-card.rej .sum-val{color:var(--danger)}.sum-card.growth .sum-val{color:#00695c}
+.sum-label{font-size:11.5px;color:#546e7a;margin-top:4px;font-weight:600}
+.diff-sub{font-size:11px;margin-top:4px;font-weight:700}
+.diff-up{color:#1b5e20}.diff-down{color:#c62828}.diff-flat{color:#546e7a}
+.sales-tier-card{background:#fff;border-radius:12px;padding:14px;margin-bottom:14px;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.tier-high{border-left:5px solid #1b5e20}.tier-common{border-left:5px solid #0277bd}.tier-low{border-left:5px solid #c62828}
+.tier-title{font-size:14px;font-weight:700;margin-bottom:8px}
+.tier-high .tier-title{color:#1b5e20}.tier-common .tier-title{color:#01579b}.tier-low .tier-title{color:#c62828}
+.tier-item{display:flex;justify-content:space-between;align-items:center;gap:6px;padding:8px 10px;border-radius:8px;background:#f8faf9;margin-bottom:6px;font-size:12.5px;border:1px solid #eceff1}
+.tier-item:last-child{margin-bottom:0}
+.tier-tag{font-size:11px;font-weight:700;padding:2px 7px;border-radius:5px;text-align:right}
+.tag-high{background:#e8f5e9;color:#1b5e20}.tag-common{background:#e1f5fe;color:#01579b}.tag-low{background:#ffebee;color:#c62828}
+.stock-banner{background:#f3e5f5;border:1px solid #ce93d8;border-radius:12px;padding:10px 12px;margin-bottom:14px;font-size:12.5px;color:#4a148c}
+.stock-chip{display:inline-block;background:#fff;border:1px solid #ba68c8;border-radius:6px;padding:3px 7px;margin:3px 3px 0 0;font-weight:600;font-size:11.5px}
+.card{background:#fff;padding:16px;border-radius:14px;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:15px}
+.section-title{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;font-size:15px;font-weight:700;color:var(--primary);margin-bottom:10px;padding-bottom:6px;border-bottom:1px solid #e0e0e0}
+.print-mini-btn{padding:6px 10px;border:none;border-radius:8px;background:#455a64;color:#fff;font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit}
+.group-title{font-size:13.5px;font-weight:700;color:var(--primary);background:var(--light-green);padding:8px 10px;border-radius:8px;margin:12px 0 8px}
+.form-group{margin-bottom:12px}
+label{display:block;font-weight:600;margin-bottom:4px;font-size:13px;color:#37474f}
+input,select,textarea{width:100%;padding:12px 10px;min-height:44px;border:1px solid #cfd8dc;border-radius:10px;font-size:16px;box-sizing:border-box;background:#fafafa;font-family:inherit}
+textarea{min-height:70px;resize:vertical}
+input[readonly]{background:#e8f5e9;font-weight:700;color:#1b5e20;cursor:not-allowed}
+input:focus,select:focus,textarea:focus{border-color:var(--secondary);outline:none;background:#fff}
+input[readonly]:focus{background:#e8f5e9;outline:none}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row .form-group{flex:1;min-width:140px}
+.filter-bar{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;background:#fff;padding:10px;border-radius:12px;box-shadow:0 1px 4px rgba(0,0,0,.07);margin-bottom:10px}
+.filter-bar input,.filter-bar select{min-height:38px;padding:7px 8px;font-size:13px}
+.item-box{border:1px solid #e0e0e0;border-radius:10px;padding:8px 10px;margin-bottom:8px;background:#fcfdfc}
+.item-box.active{border-color:var(--secondary);background:#f1f8e9}
+.item-top{display:flex;align-items:center;gap:10px;min-height:40px}
+.item-top input[type=checkbox]{width:24px;height:24px;min-height:0;accent-color:var(--secondary);cursor:pointer;margin:0;padding:0}
+.item-name{font-weight:600;font-size:15px;color:#263238;cursor:pointer;flex:1;margin:0;padding:6px 0}
+.item-inputs{display:none;gap:8px;margin-top:8px;padding-top:8px;border-top:1px dashed #c8e6c9;align-items:center}
+.item-box.active .item-inputs{display:flex}
+.item-inputs input,.item-inputs select{padding:8px;font-size:15px}
+.unit-wrap{display:flex;gap:6px;flex:1.25;min-width:0;align-items:center}
+.unit-wrap select{flex:1;min-width:0}
+.add-unit-btn{min-height:38px;padding:0 10px;border:1px solid #81c784;background:#e8f5e9;color:#1b5e20;border-radius:8px;font-weight:800;font-size:12px;cursor:pointer;white-space:nowrap;font-family:inherit}
+.btn{width:100%;padding:14px;min-height:50px;border:none;border-radius:12px;font-size:15px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px;font-family:inherit}
+.btn:active{opacity:.85;transform:scale(.99)}
+.btn-save{background:var(--secondary);color:#fff;margin-top:10px}
+.btn-rej{background:var(--danger);color:#fff;margin-top:10px}
+.btn-disp{background:var(--accent);color:#fff;margin-top:10px}
+.btn-backup{background:#00695c;color:#fff;margin-bottom:10px}
+.btn-restore{background:#ef6c00;color:#fff;margin-bottom:10px}
+.btn-csv{background:var(--accent);color:#fff;margin-bottom:10px}
+.btn-print{background:#455a64;color:#fff;margin-bottom:10px}
+.btn-guide{background:#fff8e1;color:#5d4037;border:1px solid #ffca28}
+.btn-clear{background:transparent;color:var(--danger);border:1px solid #ffcdd2;font-size:12px;padding:10px;margin-top:20px;min-height:44px}
+.chart-legend{display:flex;gap:14px;font-size:11.5px;font-weight:600;margin-bottom:10px;flex-wrap:wrap}
+.legend-dot{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:4px}
+.chart-row{margin-bottom:12px;padding-bottom:10px;border-bottom:1px dashed #eceff1}
+.chart-row:last-child{border-bottom:none;margin-bottom:0;padding-bottom:0}
+.chart-date-line{display:flex;justify-content:space-between;font-size:12px;font-weight:700;margin-bottom:4px}
+.bar-track{background:#eef2ef;border-radius:6px;height:12px;overflow:hidden;margin-bottom:4px}
+.bar-fill-prod{height:100%;background:linear-gradient(90deg,#43a047,#1b5e20);border-radius:6px;transition:width .3s}
+.bar-fill-disp{height:100%;background:linear-gradient(90deg,#039be5,#01579b);border-radius:6px;transition:width .3s}
+.table-container{overflow-x:auto;background:#fff;border-radius:12px;box-shadow:0 2px 6px rgba(0,0,0,.08);margin-bottom:14px;-webkit-overflow-scrolling:touch}
+table{width:100%;border-collapse:collapse;font-size:12px}
+th,td{border-bottom:1px solid #eceff1;padding:9px 7px;text-align:left;vertical-align:top}
+th{background:var(--light-green);color:var(--primary);font-weight:700;white-space:nowrap}
+tr:nth-child(even){background:#fafdfa}
+.badge{background:var(--light-green);color:var(--primary);padding:2px 6px;border-radius:4px;font-weight:700;font-size:11px;white-space:nowrap}
+.stock-pill{background:#f3e5f5;color:var(--purple);padding:2px 6px;border-radius:4px;font-weight:700;font-size:11px;white-space:nowrap}
+.act-btns{display:flex;gap:4px;flex-wrap:wrap}
+.edit-btn{background:#e3f2fd;color:#01579b;border:1px solid #90caf9;min-width:34px;min-height:30px;border-radius:6px;font-weight:700;cursor:pointer;font-size:11px}
+.ics-btn{background:#fff8e1;color:#5d4037;border:1px solid #ffca28;min-width:34px;min-height:30px;border-radius:6px;font-weight:700;cursor:pointer;font-size:11px}
+.del-btn{background:#ffebee;color:var(--danger);border:1px solid #ffcdd2;min-width:30px;min-height:30px;border-radius:6px;font-weight:700;cursor:pointer;font-size:11px}
+.note{font-size:11.5px;color:#546e7a;line-height:1.5;margin:0 0 10px}
+.canvas-box{border:1px solid #cfd8dc;border-radius:12px;padding:10px;background:#fafdfa;margin-top:8px}
+.canvas-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px}
+.canvas-toolbar input[type=color]{width:42px;min-height:36px;padding:2px}
+.canvas-toolbar select,.canvas-toolbar button{width:auto;min-height:36px;padding:6px 10px;font-size:12px}
+#npCanvas{width:100%;height:160px;background:#fff;border:1px dashed #81c784;border-radius:8px;touch-action:none;cursor:crosshair;display:block}
+.np-thumb{max-width:110px;max-height:60px;border:1px solid #cfd8dc;border-radius:4px;display:block}
+.toast{position:fixed;left:50%;bottom:calc(20px + var(--sab));transform:translateX(-50%) translateY(30px);background:#263238;color:#fff;padding:10px 16px;border-radius:24px;font-size:13px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:999;max-width:90%;text-align:center}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media print{
+  @page{size:A4 portrait;margin:10mm}
+  body{background:#fff;padding:0;font-size:11px}
+  .menu-bar,.card,.btn-clear,.del-col,.status,.toast,.install-banner,.add-unit-btn,.print-mini-btn,.filter-bar,.canvas-box{display:none!important}
+  .page-section{display:none!important}
+  .page-section.print-target{display:block!important}
+  .header{box-shadow:none;border:1.5px solid #1b5e20;color:#000;background:none;page-break-after:avoid}
+  .header p.sub,.header p.addr,.live-clock{color:#000;background:none}
+  th,td{border:1px solid #999;padding:5px 6px}
+}
+</style>
+</head>
+<body>
+
+<div class="header">
+  <h2>Sri Karthikeya Agro Foods &amp; Services</h2>
+  <p class="sub">SK Greens - Plant Stock, Growth &amp; Sales Dashboard</p>
+  <p class="addr">3/243 Bajanai Koil Street, Selayanur Village, Sunguvarchatram Post,<br>Sriperumbudur Taluk, Kanchipuram District - 602106</p>
+  <div class="live-clock" id="liveClock">Loading Date &amp; Time...</div>
+</div>
+
+<div class="install-banner" id="installBanner">
+  <b>Install SK Greens on your home screen</b>
+  Open it like an app, full screen, with one tap.
+  <div class="ib-row">
+    <button class="ib-btn ib-install" id="installBtn" onclick="installApp()">Install App</button>
+    <button class="ib-btn ib-guide" onclick="openGuide()">How to install</button>
+    <button class="ib-btn ib-close" onclick="dismissBanner()">Dismiss</button>
+  </div>
+</div>
+
+<div class="modal-bg" id="guideModal" onclick="if(event.target===this)closeGuide()">
+  <div class="modal">
+    <h3>Add to Home Screen</h3>
+    <h4>Android (Chrome)</h4>
+    <ol>
+      <li>Tap the <b>Menu</b> (top-right).</li>
+      <li>Tap <b>Add to Home screen</b> or <b>Install app</b>.</li>
+      <li>Tap <b>Install / Add</b> to confirm.</li>
+    </ol>
+    <h4>iPhone / iPad (Safari)</h4>
+    <ol>
+      <li>Tap the <b>Share</b> button.</li>
+      <li>Scroll down and tap <b>Add to Home Screen</b>.</li>
+      <li>Tap <b>Add</b>.</li>
+    </ol>
+    <p class="note" style="margin-top:12px">Tip: for the most reliable install, open this file from a web address (HTTPS) rather than from the phone's file manager.</p>
+    <button class="btn btn-save" onclick="closeGuide()">Got it</button>
+  </div>
+</div>
+
+<div class="status">
+  <span id="stLS">LocalStorage: ...</span>
+  <span id="stIDB">IndexedDB: ...</span>
+  <span id="stCount">Records: 0</span>
+</div>
+
+<div class="menu-bar">
+  <button class="menu-btn active" id="menuProd" onclick="openPage('prod')">1. Production</button>
+  <button class="menu-btn" id="menuDisp" onclick="openPage('disp')">2. Dispatch</button>
+  <button class="menu-btn" id="menuOver" onclick="openPage('over')">3. Plant Stock</button>
+  <button class="menu-btn" id="menuGrow" onclick="openPage('grow')">4. Growth &amp; Sales</button>
+  <button class="menu-btn" id="menuNote" onclick="openPage('note')">5. Notepad</button>
+</div>
+
+<!-- PAGE 1: PRODUCTION -->
+<div class="page-section active" id="page_prod">
+  <div class="card">
+    <div class="section-title">
+      <span>Production Entry</span>
+      <button type="button" class="print-mini-btn" onclick="printSection('prod')">Print A4</button>
+    </div>
+    <div class="row">
+      <div class="form-group"><label>Date (Auto / Manual)</label><input type="date" id="prodDate" onchange="onProdDateChange()"></div>
+      <div class="form-group">
+        <label>Batch Mode</label>
+        <select id="prodBatchMode" onchange="onProdDateChange()">
+          <option value="AUTO">Box Auto (DD/MM/YY-DD)</option>
+          <option value="KATTU">KATTU (Direct / No Batch)</option>
+          <option value="MANUAL">Manual Override</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Batch Code</label><input type="text" id="prodBatch" readonly></div>
+    </div>
+    <div class="form-group"><label>Wastage (Kg)</label><input type="number" inputmode="decimal" id="prodWastage" placeholder="0.0" step="0.01"></div>
+    <label style="color:#1b5e20">Tick the produced items and enter quantity (tap + Unit to add 200g, 300g, etc.):</label>
+    <div class="group-title">Greens</div><div id="prodGreensBox"></div>
+    <div class="group-title">Vegetables</div><div id="prodVegBox"></div>
+    <div class="item-box" id="box_P_OTHER">
+      <div class="item-top"><input type="checkbox" id="chk_P_OTHER" onchange="toggleBox('P_OTHER')"><label class="item-name" for="chk_P_OTHER">+ Other (new item)</label></div>
+      <div class="item-inputs" style="flex-wrap:wrap">
+        <input type="text" id="name_P_OTHER" placeholder="Item name" style="flex:100%">
+        <input type="number" inputmode="decimal" id="qty_P_OTHER" placeholder="Qty" step="0.01" style="flex:1">
+        <div class="unit-wrap">
+          <select id="unit_P_OTHER" class="unitSel"></select>
+          <button type="button" class="add-unit-btn" onclick="addCustomUnit('unit_P_OTHER')">+ Unit</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn btn-save" id="btnSaveProd" onclick="saveProduction()">+ Save Production</button>
+      <button class="btn btn-guide" id="btnCancelProdEdit" style="display:none" onclick="cancelEdit()">Cancel Edit</button>
+    </div>
+  </div>
+
+  <div class="section-title">
+    <span>Production Log &amp; Filter</span>
+    <button type="button" class="print-mini-btn" onclick="printSection('prod')">Print A4</button>
+  </div>
+  <div class="filter-bar">
+    <input type="date" id="fProdDate" onchange="renderAll()">
+    <input type="text" id="fProdBatch" placeholder="Filter Batch / KATTU" oninput="renderAll()">
+    <input type="text" id="fProdItem" placeholder="Filter Item" oninput="renderAll()">
+    <button type="button" class="add-unit-btn" onclick="clearFilters('prod')">Reset</button>
+  </div>
+  <div class="table-container"><table><thead><tr><th>Date</th><th>Batch</th><th>Item</th><th>Qty</th><th>Wastage</th><th class="del-col">Actions</th></tr></thead><tbody id="prodTableBody"></tbody></table></div>
+
+  <div class="card" style="border-top:4px solid var(--danger)">
+    <div class="section-title" style="color:var(--danger)">Rejection Entry</div>
+    <div class="row">
+      <div class="form-group"><label>Batch Code (Display Only)</label><input type="text" id="rejBatchCode" readonly></div>
+      <div class="form-group"><label>Reason / Note</label><input type="text" id="rejReason" placeholder="e.g. Poor quality / Wilted"></div>
+    </div>
+    <div class="form-group"><label>Rejected Item</label><select id="rejProduct"></select></div>
+    <div class="row">
+      <div class="form-group"><label>Quantity</label><input type="number" inputmode="decimal" id="rejQty" placeholder="0.0" step="0.01"></div>
+      <div class="form-group">
+        <label>Unit</label>
+        <div class="unit-wrap">
+          <select id="rejUnit" class="unitSel"></select>
+          <button type="button" class="add-unit-btn" onclick="addCustomUnit('rejUnit')">+ Unit</button>
+        </div>
+      </div>
+    </div>
+    <button class="btn btn-rej" id="btnSaveRej" onclick="saveRejection()">+ Save Rejection</button>
+  </div>
+
+  <div class="section-title" style="color:var(--danger)">Rejection Log</div>
+  <div class="table-container"><table><thead><tr><th>Batch</th><th>Item</th><th>Quantity</th><th>Reason</th><th class="del-col">Actions</th></tr></thead><tbody id="rejTableBody"></tbody></table></div>
+</div>
+
+<!-- PAGE 2: DISPATCH -->
+<div class="page-section" id="page_disp">
+  <div class="stock-banner" id="dispAvailableBanner"><b>Current plant stock (Available):</b> No production entries yet.</div>
+  <div class="card">
+    <div class="section-title" style="color:var(--accent)">
+      <span>Dispatch Entry (Customer / Village / Trip)</span>
+      <button type="button" class="print-mini-btn" onclick="printSection('disp')">Print A4</button>
+    </div>
+    <div class="row">
+      <div class="form-group"><label>Date</label><input type="date" id="dispDate" onchange="syncLockedBatchCodes()"></div>
+      <div class="form-group"><label>Batch Code (Synced)</label><input type="text" id="dispBatchCode" readonly></div>
+    </div>
+    <div class="row">
+      <div class="form-group"><label>Customer / Shop Name</label><input type="text" id="dispCustomer" placeholder="e.g. Kumar / Shop"></div>
+      <div class="form-group"><label>Town / Village</label><input type="text" id="dispPlace" placeholder="e.g. Koyambedu"></div>
+    </div>
+    <div class="row">
+      <div class="form-group"><label>Trip / Vehicle</label><input type="text" id="dispTrip" placeholder="e.g. Trip-1 / Morning trip"></div>
+      <div class="form-group"><label>Rate per Unit / Box (Rs.)</label><input type="number" inputmode="decimal" id="dispRate" placeholder="30" step="0.01" min="0"></div>
+    </div>
+    <label style="color:var(--accent)">Tick the items being sent and enter quantity (tap + Unit to add 200g, 300g, etc.):</label>
+    <div class="group-title">Greens</div><div id="dispGreensBox"></div>
+    <div class="group-title">Vegetables</div><div id="dispVegBox"></div>
+    <div class="item-box" id="box_D_OTHER">
+      <div class="item-top"><input type="checkbox" id="chk_D_OTHER" onchange="toggleBox('D_OTHER')"><label class="item-name" for="chk_D_OTHER">+ Other (new item)</label></div>
+      <div class="item-inputs" style="flex-wrap:wrap">
+        <input type="text" id="name_D_OTHER" placeholder="Item name" style="flex:100%">
+        <input type="number" inputmode="decimal" id="qty_D_OTHER" placeholder="Qty" step="0.01" style="flex:1">
+        <div class="unit-wrap">
+          <select id="unit_D_OTHER" class="unitSel"></select>
+          <button type="button" class="add-unit-btn" onclick="addCustomUnit('unit_D_OTHER')">+ Unit</button>
+        </div>
+      </div>
+    </div>
+    <div class="row">
+      <button class="btn btn-disp" id="btnSaveDisp" onclick="saveDispatch()">+ Save Dispatch (Two-Way Sync)</button>
+      <button class="btn btn-guide" id="btnCancelDispEdit" style="display:none" onclick="cancelEdit()">Cancel Edit</button>
+    </div>
+  </div>
+  <div class="section-title" style="color:var(--accent)">
+    <span>Dispatch Log &amp; Filter</span>
+    <button type="button" class="print-mini-btn" onclick="printSection('disp')">Print A4</button>
+  </div>
+  <div class="filter-bar">
+    <input type="date" id="fDispDate" onchange="renderAll()">
+    <input type="text" id="fDispBatch" placeholder="Filter Batch / KATTU" oninput="renderAll()">
+    <input type="text" id="fDispItem" placeholder="Customer / Item" oninput="renderAll()">
+    <button type="button" class="add-unit-btn" onclick="clearFilters('disp')">Reset</button>
+  </div>
+  <div class="table-container"><table><thead><tr><th>Date</th><th>Batch</th><th>Name</th><th>Place</th><th>Trip</th><th>Item</th><th>Qty</th><th class="del-col">Actions</th></tr></thead><tbody id="dispTableBody"></tbody></table></div>
+</div>
+
+<!-- PAGE 3: PLANT STOCK -->
+<div class="page-section" id="page_over">
+  <div class="card" style="padding:12px 14px">
+    <div class="row" style="align-items:flex-end">
+      <div class="form-group" style="margin-bottom:0"><label>Summary Date (Today / Selected Day)</label><input type="date" id="stockSummaryDate" onchange="renderAll()"></div>
+      <div class="form-group" style="margin-bottom:0"><button type="button" class="add-unit-btn" style="width:100%;min-height:44px" onclick="document.getElementById('stockSummaryDate').value=ymd();renderAll()">Today</button></div>
+      <div class="form-group" style="margin-bottom:0"><button type="button" class="print-mini-btn" style="width:100%;min-height:44px" onclick="printSection('over')">Print A4</button></div>
+    </div>
+  </div>
+
+  <div class="section-title" style="color:var(--primary)">Today / Selected Day Summary</div>
+  <div class="summary-grid">
+    <div class="sum-card growth"><div class="sum-val" id="todayProdSummary">0 Kg</div><div class="sum-label">Today Production</div></div>
+    <div class="sum-card info"><div class="sum-val" id="todayDispSummary">0 Kg</div><div class="sum-label">Today Dispatched (Out)</div></div>
+    <div class="sum-card wait"><div class="sum-val" id="todayBalSummary">0 Kg</div><div class="sum-label">Today Balance (In Plant)</div></div>
+    <div class="sum-card rej"><div class="sum-val" id="todayRejSummary">0 Kg</div><div class="sum-label">Today Rejection / Wastage</div></div>
+  </div>
+
+  <div class="section-title" style="color:var(--purple)">Overall Cumulative Stock</div>
+  <div class="summary-grid">
+    <div class="sum-card"><div class="sum-val" id="ovProdSummary">0 Kg</div><div class="sum-label">Total Production</div></div>
+    <div class="sum-card info"><div class="sum-val" id="ovDispSummary">0 Kg</div><div class="sum-label">Dispatched / Sent Out</div></div>
+    <div class="sum-card wait"><div class="sum-val" id="ovWaitSummary">0 Kg</div><div class="sum-label">Plant Stock / Waiting</div></div>
+    <div class="sum-card rej"><div class="sum-val" id="ovRejSummary">0 Kg</div><div class="sum-label">Rejection &amp; Wastage</div></div>
+  </div>
+
+  <div class="section-title" style="color:var(--purple)">Plant Stock &amp; Balance Details</div>
+  <div class="filter-bar">
+    <input type="text" id="fStockItem" placeholder="Filter Item Name" oninput="renderAll()">
+    <button type="button" class="add-unit-btn" onclick="document.getElementById('fStockItem').value='';renderAll()">Reset</button>
+  </div>
+  <div class="table-container"><table><thead><tr><th>Item</th><th>Production</th><th>Dispatch</th><th>Rejection</th><th>Balance in Plant</th></tr></thead><tbody id="overallStockBody"></tbody></table></div>
+
+  <div class="card" style="border-top:4px solid #00695c">
+    <div class="section-title" style="color:#00695c">Data Safety &amp; Two-Way Sync</div>
+    <p class="note">Every entry syncs with LocalStorage and IndexedDB and keeps the exact same Production Batch Code across Dispatch and Accounts.</p>
+    <div class="note" id="lastBackupInfo">Last backup: never</div>
+    <button class="btn btn-backup" onclick="backupNow()">Backup Now (JSON)</button>
+    <button class="btn btn-restore" onclick="document.getElementById('restoreFile').click()">Restore Backup (JSON)</button>
+    <input type="file" id="restoreFile" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)">
+    <button class="btn btn-csv" onclick="exportToExcel()">Export CSV (Excel / Sheets)</button>
+    <button class="btn btn-print" onclick="printSection('over')">Print Stock (A4)</button>
+    <button class="btn btn-guide" onclick="openGuide()">Add to Home Screen Guide</button>
+  </div>
+
+  <button class="btn btn-clear" onclick="clearAllData()">Delete All Data (Reset)</button>
+</div>
+
+<!-- PAGE 4: GROWTH & SALES -->
+<div class="page-section" id="page_grow">
+  <div class="card" style="padding:12px 14px">
+    <div class="row" style="align-items:flex-end">
+      <div class="form-group" style="margin-bottom:0"><label>Compare Date (selected day vs previous day)</label><input type="date" id="growthRefDate" onchange="renderAll()"></div>
+      <div class="form-group" style="margin-bottom:0"><button type="button" class="print-mini-btn" style="width:100%;min-height:44px" onclick="printSection('grow')">Print A4</button></div>
+    </div>
+  </div>
+  <div class="summary-grid">
+    <div class="sum-card growth"><div class="sum-val" id="gTodayProd">0 Kg</div><div class="sum-label">Selected Day Production</div><div class="diff-sub" id="gTodayProdDiff">vs previous day: 0 Kg</div></div>
+    <div class="sum-card info"><div class="sum-val" id="gTodayDisp">0 Kg</div><div class="sum-label">Selected Day Dispatch / Sales</div><div class="diff-sub" id="gTodayDispDiff">vs previous day: 0 Kg</div></div>
+    <div class="sum-card"><div class="sum-val" id="gYestProd">0 Kg</div><div class="sum-label">Previous Day Production</div><div class="diff-sub diff-flat" id="gYestDateLabel">-</div></div>
+    <div class="sum-card wait"><div class="sum-val" id="gYestDisp">0 Kg</div><div class="sum-label">Previous Day Dispatch</div><div class="diff-sub diff-flat" id="gGrowthRateLabel">Growth: 0%</div></div>
+  </div>
+
+  <div class="sales-tier-card tier-high"><div class="tier-title">1. High Selling Items</div><div id="highSellingList"></div></div>
+  <div class="sales-tier-card tier-common"><div class="tier-title">2. Common / Steady Selling Items</div><div id="commonSellingList"></div></div>
+  <div class="sales-tier-card tier-low"><div class="tier-title">3. Low / Not Selling Items</div><div id="lowSellingList"></div></div>
+
+  <div class="card">
+    <div class="section-title">Production &amp; Dispatch Daily Growth Chart</div>
+    <div class="chart-legend">
+      <span><i class="legend-dot" style="background:#2e7d32"></i>Production (Kg)</span>
+      <span><i class="legend-dot" style="background:#0277bd"></i>Dispatch / Sales (Kg)</span>
+    </div>
+    <div id="growthChartContainer"></div>
+  </div>
+
+  <div class="section-title">Day-wise Growth Log</div>
+  <div class="table-container"><table><thead><tr><th>Date</th><th>Production</th><th>Change vs Prev Day</th><th>Dispatch</th><th>Rejection / Wastage</th></tr></thead><tbody id="growthTableBody"></tbody></table></div>
+</div>
+
+<!-- PAGE 5: NOTEPAD (DEDICATED) -->
+<div class="page-section" id="page_note">
+  <div class="card" style="border-top:4px solid var(--purple)">
+    <div class="section-title" style="color:var(--purple)">
+      <span>Notepad (S.No • Date • Details • Sketch • Reminder)</span>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <button type="button" class="add-unit-btn" onclick="enableReminderPermission()">Enable Alert</button>
+        <button type="button" class="print-mini-btn" onclick="printSection('note')">Print A4</button>
+      </div>
+    </div>
+    <div class="row">
+      <div class="form-group"><label>Date</label><input type="date" id="npDate"></div>
+      <div class="form-group"><label>Status</label>
+        <select id="npStatus">
+          <option value="Pending">Pending</option>
+          <option value="Done">Done</option>
+          <option value="Note">Info</option>
+        </select>
+      </div>
+      <div class="form-group"><label>Col 1 (Qty / Count)</label><input type="text" id="npCol1" placeholder="e.g. 100 Box"></div>
+      <div class="form-group"><label>Col 2 (Note / Amt)</label><input type="text" id="npCol2" placeholder="e.g. Seal OK"></div>
+    </div>
+    <div class="row">
+      <div class="form-group"><label>Reminder Date</label><input type="date" id="npRemDate"></div>
+      <div class="form-group"><label>Reminder Time</label><input type="time" id="npRemTime"></div>
+    </div>
+    <div class="form-group"><label>Details (Type / Notes)</label><textarea id="npDetails" placeholder="Write anything here..."></textarea></div>
+    <div class="canvas-box">
+      <div class="canvas-toolbar">
+        <label style="margin:0;color:var(--primary)">Draw / Sketch:</label>
+        <input type="color" id="npColor" value="#1b5e20">
+        <select id="npSize">
+          <option value="2">Thin</option>
+          <option value="4" selected>Medium</option>
+          <option value="8">Thick</option>
+        </select>
+        <button type="button" class="add-unit-btn" onclick="clearNpCanvas()">Clear Draw</button>
+      </div>
+      <canvas id="npCanvas" width="700" height="160"></canvas>
+    </div>
+    <div class="row">
+      <button class="btn btn-save" onclick="saveNotepadEntry()">+ Save Note Row</button>
+      <button class="btn btn-guide" onclick="resetNotepadForm()">Clear Form</button>
+    </div>
+  </div>
+
+  <div class="section-title" style="color:var(--purple)">
+    <span>Notepad Records &amp; Filter</span>
+    <button type="button" class="print-mini-btn" onclick="printSection('note')">Print A4</button>
+  </div>
+  <div class="filter-bar">
+    <input type="date" id="fNpDate" onchange="renderNotepad()">
+    <select id="fNpStatus" onchange="renderNotepad()">
+      <option value="">All Status</option>
+      <option value="Pending">Pending</option>
+      <option value="Done">Done</option>
+      <option value="Note">Info</option>
+    </select>
+    <input type="text" id="fNpText" placeholder="Search details..." oninput="renderNotepad()">
+    <button type="button" class="add-unit-btn" onclick="clearNpFilters()">Reset</button>
+  </div>
+  <div class="table-container">
+    <table>
+      <thead><tr><th>S.No</th><th>Date</th><th>Details</th><th>Sketch</th><th>Col 1</th><th>Col 2</th><th>Reminder</th><th>Status</th><th class="del-col">Actions</th></tr></thead>
+      <tbody id="npTableBody"></tbody>
+    </table>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+const STORAGE_KEY = 'sk_plant_records_v14';
+const TS_KEY = STORAGE_KEY + '_ts';
+const ACTIVE_BATCH_KEY = 'sk_active_prod_batch_v1';
+const CUSTOM_UNITS_KEY = 'sk_custom_units_v1';
+const BACKUP_KEY = 'sk_last_backup_time';
+const BANNER_KEY = 'sk_install_banner_dismissed';
+const NP_KEY = 'sk_prod_notepad_v1';
+const NP_REM_FIRED_KEY = 'sk_prod_notepad_rem_fired_v1';
+const IDB_NAME = 'sk_greens_db', IDB_STORE = 'kv', IDB_KEY = 'records';
+
+const LS_SHOPS_V9 = 'sk_greens_shops_v9';
+const LS_SHOPS_V8 = 'sk_greens_shops_v8';
+const LS_RATES_V9 = 'sk_greens_item_rates_v9';
+const LS_RATES_V8 = 'sk_greens_item_rates_v8';
+
+const GREENS = ["சிறுகீரை","அரைக்கீரை","புளிச்சக்கீரை","மணத்தக்காளி கீரை","பொன்னாங்கண்ணி கீரை","தண்டுக்கீரை"];
+const VEG = ["முருங்கைக்காய்","பாவக்காய்","பீர்க்கங்காய்","கத்திரிக்காய்","வெண்டைக்காய்","பீன்ஸ்","கொத்தவரங்காய்","புடலங்காய்","அவரைக்காய்","முள்ளங்கி"];
+const EN = {
+ "சிறுகீரை":"Siru Keerai (Amaranth)","அரைக்கீரை":"Arai Keerai","புளிச்சக்கீரை":"Pulicha Keerai (Gongura)",
+ "மணத்தக்காளி கீரை":"Manathakkali Keerai","பொன்னாங்கண்ணி கீரை":"Ponnanganni Keerai","தண்டுக்கீரை":"Thandu Keerai (Stem Amaranth)",
+ "முருங்கைக்காய்":"Drumstick","பாவக்காய்":"Bitter Gourd","பீர்க்கங்காய்":"Ridge Gourd","கத்திரிக்காய்":"Brinjal (Eggplant)",
+ "வெண்டைக்காய்":"Ladies Finger (Okra)","பீன்ஸ்":"Beans","கொத்தவரங்காய்":"Cluster Beans","புடலங்காய்":"Snake Gourd",
+ "அவரைக்காய்":"Broad Beans (Avarai)","முள்ளங்கி":"Radish"
+};
+function pn(name){return EN[name] || name;}
+const DEFAULT_UNITS = [["Kg","Kg"],["Pkt (200g)","Packet (200g)"],["Pkt (250g)","Packet (250g)"],["Pkt (300g)","Packet (300g)"],["Pkt (500g)","Packet (500g)"],["Box (500ml)","Box (500ml)"],["Box (750ml)","Box (750ml)"],["Bunches","Bunches"]];
+let ALL_UNITS = DEFAULT_UNITS.slice();
+
+let editingRecId = null;
+let editingNpId = null;
+let currentPageKey = 'prod';
+
+function startLiveClock(){
+  const el = document.getElementById('liveClock');
+  const tick = ()=>{
+    const now = new Date();
+    const dmyStr = `${pad2(now.getDate())}/${pad2(now.getMonth()+1)}/${String(now.getFullYear()).slice(-2)}`;
+    const timeStr = now.toLocaleTimeString('en-IN', {hour:'2-digit', minute:'2-digit', second:'2-digit', hour12:true});
+    if(el) el.textContent = `Live: ${dmyStr} • ${timeStr}`;
+  };
+  tick();
+  setInterval(tick, 1000);
+}
+
+function printSection(pageKey){
+  document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('print-target'));
+  const target = document.getElementById('page_' + pageKey);
+  if(target) target.classList.add('print-target');
+  window.print();
+  setTimeout(()=>document.querySelectorAll('.page-section').forEach(s=>s.classList.remove('print-target')), 500);
+}
+
+function loadCustomUnits(){
+  try{
+    const extra = JSON.parse(localStorage.getItem(CUSTOM_UNITS_KEY) || '[]');
+    const seen = new Set(DEFAULT_UNITS.map(u=>u[0].toLowerCase()));
+    ALL_UNITS = DEFAULT_UNITS.slice();
+    if(Array.isArray(extra)){
+      extra.forEach(u=>{
+        const label = String(u||'').trim();
+        if(label && !seen.has(label.toLowerCase())){
+          seen.add(label.toLowerCase());
+          ALL_UNITS.push([label, label]);
+        }
+      });
+    }
+  }catch(e){ ALL_UNITS = DEFAULT_UNITS.slice(); }
+}
+
+function addCustomUnit(targetSelectId){
+  const input = prompt("Enter unit or weight (e.g. 200g, 300g, 1 Kg, Box 1L):");
+  if(!input) return;
+  const val = input.trim();
+  if(!val) return;
+  const exists = ALL_UNITS.some(u=>u[0].toLowerCase()===val.toLowerCase());
+  if(!exists){
+    ALL_UNITS.push([val, val]);
+    try{
+      const extra = ALL_UNITS.slice(DEFAULT_UNITS.length).map(u=>u[0]);
+      localStorage.setItem(CUSTOM_UNITS_KEY, JSON.stringify(extra));
+    }catch(e){}
+  }
+  const matched = ALL_UNITS.find(u=>u[0].toLowerCase()===val.toLowerCase())[0];
+  document.querySelectorAll('select.unitSel, .item-inputs select').forEach(sel=>{
+    const prev = sel.value;
+    sel.innerHTML = unitOptions();
+    if(sel.id === targetSelectId) sel.value = matched;
+    else if(Array.from(sel.options).some(o=>o.value===prev)) sel.value = prev;
+  });
+  toast(`Unit "${matched}" added`);
+}
+
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));}
+function pad2(n){return String(n).padStart(2,'0');}
+function ymd(d){d=d||new Date();return d.getFullYear()+'-'+pad2(d.getMonth()+1)+'-'+pad2(d.getDate());}
+function ymdCompact(d){return ymd(d).replace(/-/g,'');}
+function dmy(s){return String(s||'').split('-').reverse().join('/');}
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(toast._t);toast._t=setTimeout(()=>t.classList.remove('show'),2600);}
+
+let DB_RECORDS = [];
+let idb = null;
+let lsOK = false, idbOK = false;
+
+function openIDB(){
+  return new Promise(resolve=>{
+    try{
+      if(!window.indexedDB){resolve(null);return;}
+      const req = indexedDB.open(IDB_NAME,1);
+      req.onupgradeneeded = ()=>{ req.result.createObjectStore(IDB_STORE); };
+      req.onsuccess = ()=>resolve(req.result);
+      req.onerror = ()=>resolve(null);
+      req.onblocked = ()=>resolve(null);
+    }catch(e){resolve(null);}
+  });
+}
+function idbGet(){
+  return new Promise(resolve=>{
+    if(!idb){resolve(null);return;}
+    try{
+      const rq = idb.transaction(IDB_STORE,'readonly').objectStore(IDB_STORE).get(IDB_KEY);
+      rq.onsuccess = ()=>resolve(rq.result||null);
+      rq.onerror = ()=>resolve(null);
+    }catch(e){resolve(null);}
+  });
+}
+function idbPut(payload){
+  return new Promise(resolve=>{
+    if(!idb){resolve(false);return;}
+    try{
+      const tx = idb.transaction(IDB_STORE,'readwrite');
+      tx.objectStore(IDB_STORE).put(payload,IDB_KEY);
+      tx.oncomplete = ()=>resolve(true);
+      tx.onerror = ()=>resolve(false);
+      tx.onabort = ()=>resolve(false);
+    }catch(e){resolve(false);}
+  });
+}
+function lsRead(){
+  try{
+    const raw = localStorage.getItem(STORAGE_KEY);
+    const ts = parseInt(localStorage.getItem(TS_KEY)||'0',10)||0;
+    if(!raw) return {records:null,ts:0};
+    const arr = JSON.parse(raw);
+    return {records:Array.isArray(arr)?arr:null,ts};
+  }catch(e){return {records:null,ts:0};}
+}
+function getRecords(){return DB_RECORDS;}
+
+function readShopsStore(){
+  try{
+    const r9 = JSON.parse(localStorage.getItem(LS_SHOPS_V9) || 'null');
+    if(Array.isArray(r9)) return r9;
+    const r8 = JSON.parse(localStorage.getItem(LS_SHOPS_V8) || '[]');
+    return Array.isArray(r8) ? r8 : [];
+  }catch(e){return [];}
+}
+function writeShopsStore(arr){
+  try{
+    localStorage.setItem(LS_SHOPS_V9, JSON.stringify(arr));
+    localStorage.setItem(LS_SHOPS_V8, JSON.stringify(arr));
+  }catch(e){}
+}
+function getItemRate(product){
+  try{
+    const r9 = JSON.parse(localStorage.getItem(LS_RATES_V9) || '{}');
+    const r8 = JSON.parse(localStorage.getItem(LS_RATES_V8) || '{}');
+    const all = Object.assign({}, r8, r9);
+    if(all[product] !== undefined) return Number(all[product]) || 30;
+    if(all[pn(product)] !== undefined) return Number(all[pn(product)]) || 30;
+  }catch(e){}
+  return 30;
+}
+
+function computeNextProdBatch(dateVal){
+  const dt = dateVal || ymd();
+  const [y, m, d] = dt.split('-');
+  const yy = (y || '2027').slice(-2);
+  const base = `${d}/${m}/${yy}-${d}`;
+  const sameDayCount = getRecords().filter(r => r.type==='PROD' && r.date===dt && r.batchMode==='AUTO' && r.id!==editingRecId).length;
+  return sameDayCount === 0 ? base : `${base}-${sameDayCount+1}`;
+}
+
+function getLatestProdBatchForDate(dateVal){
+  const recs = getRecords().filter(r => r.type === 'PROD' && r.batch);
+  if(dateVal){
+    const sameDay = recs.find(r => r.date === dateVal);
+    if(sameDay) return sameDay.batch;
+  }
+  if(recs.length > 0) return recs[0].batch;
+  try{
+    const saved = localStorage.getItem(ACTIVE_BATCH_KEY);
+    if(saved) return saved;
+  }catch(e){}
+  return computeNextProdBatch(dateVal || ymd());
+}
+
+function syncLockedBatchCodes(){
+  const prodDateVal = document.getElementById('prodDate').value || ymd();
+  const modeEl = document.getElementById('prodBatchMode');
+  const batchEl = document.getElementById('prodBatch');
+  const mode = modeEl ? modeEl.value : 'AUTO';
+
+  if(editingRecId === null){
+    if(mode === 'KATTU'){
+      batchEl.readOnly = true;
+      batchEl.value = 'KATTU';
+    } else if(mode === 'MANUAL'){
+      batchEl.readOnly = false;
+      if(!batchEl.value || batchEl.value === 'KATTU') batchEl.value = computeNextProdBatch(prodDateVal);
+    } else {
+      batchEl.readOnly = true;
+      batchEl.value = computeNextProdBatch(prodDateVal);
+    }
+  }
+
+  const dispDateVal = document.getElementById('dispDate').value || prodDateVal;
+  const lockedBatch = getLatestProdBatchForDate(dispDateVal);
+  if(document.getElementById('dispBatchCode') && !document.getElementById('dispBatchCode').dataset.editing){
+    document.getElementById('dispBatchCode').value = lockedBatch;
+  }
+  if(document.getElementById('rejBatchCode') && !document.getElementById('rejBatchCode').dataset.editing){
+    document.getElementById('rejBatchCode').value = lockedBatch;
+  }
+}
+
+function onProdDateChange(){ syncLockedBatchCodes(); }
+
+function mirrorDispatchesToShops(records){
+  const shops = readShopsStore();
+  const dispBySync = {};
+  records.filter(r => r.type === 'DISP' && r.syncGroupId).forEach(r => {
+    if(!dispBySync[r.syncGroupId]){
+      dispBySync[r.syncGroupId] = {
+        id: 'SHP_PLANT_' + r.syncGroupId,
+        batchCode: r.batch || getLatestProdBatchForDate(r.date),
+        shopName: r.customer && r.customer !== '-' ? r.customer : 'Direct Dispatch',
+        shopOwner: r.place && r.place !== '-' ? r.place : '',
+        shopPhone: '',
+        supplyDate: r.date || ymd(),
+        dueDate: r.date || ymd(),
+        items: [],
+        totalBoxes: 0,
+        totalAmount: 0,
+        paidAmount: 0,
+        payments: [],
+        note: r.trip && r.trip !== '-' ? r.trip : 'Synced from Plant Dispatch',
+        syncedFromPlant: true,
+        plantSyncGroupId: r.syncGroupId
+      };
+    }
+    const rate = (typeof r.rate === 'number' && !isNaN(r.rate)) ? r.rate : getItemRate(r.product);
+    const qty = Number(r.qty) || 0;
+    const lineTotal = qty * rate;
+    dispBySync[r.syncGroupId].items.push({ name: pn(r.product), qty, rate, lineTotal });
+    dispBySync[r.syncGroupId].totalBoxes += qty;
+    dispBySync[r.syncGroupId].totalAmount += lineTotal;
+  });
+
+  const activeGroupIds = new Set(Object.keys(dispBySync));
+  const kept = shops.filter(s => !(s.syncedFromPlant && !activeGroupIds.has(s.plantSyncGroupId)));
+  const indexByGroup = {};
+  kept.forEach((s, idx) => { if(s.syncedFromPlant && s.plantSyncGroupId) indexByGroup[s.plantSyncGroupId] = idx; });
+
+  Object.keys(dispBySync).forEach(gid => {
+    const entry = dispBySync[gid];
+    if(indexByGroup[gid] !== undefined){
+      const existing = kept[indexByGroup[gid]];
+      entry.paidAmount = Math.min(entry.totalAmount, Number(existing.paidAmount) || 0);
+      entry.payments = existing.payments || [];
+      kept[indexByGroup[gid]] = entry;
+    } else {
+      kept.push(entry);
+    }
+  });
+  writeShopsStore(kept);
+}
+
+function persistAll(){
+  const ts = Date.now();
+  const latestBatch = getLatestProdBatchForDate(document.getElementById('prodDate') ? document.getElementById('prodDate').value : ymd());
+  try{
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(DB_RECORDS));
+    localStorage.setItem(TS_KEY, String(ts));
+    localStorage.setItem(ACTIVE_BATCH_KEY, latestBatch);
+    lsOK = true;
+  }catch(e){lsOK = false;}
+  mirrorDispatchesToShops(DB_RECORDS);
+  idbPut({ts, records: DB_RECORDS}).then(ok=>{idbOK = ok; updateStatus();});
+  updateStatus();
+}
+function setRecords(arr){DB_RECORDS = arr; persistAll();}
+
+function mergeExternalShopsIntoRecords(){
+  const shops = readShopsStore();
+  const existingSyncKeys = new Set(DB_RECORDS.filter(r => r.syncKey).map(r => r.syncKey));
+  let added = false;
+  shops.forEach(s => {
+    if(!s || s.syncedFromPlant || !Array.isArray(s.items)) return;
+    const lockedBatch = s.batchCode || getLatestProdBatchForDate(s.supplyDate);
+    s.items.forEach((it, idx) => {
+      const sk = `${s.id}_${idx}`;
+      if(!existingSyncKeys.has(sk)){
+        DB_RECORDS.unshift({
+          id: Date.now() + idx + Math.floor(Math.random()*900),
+          syncKey: sk,
+          type: 'DISP',
+          date: s.supplyDate || ymd(),
+          batch: lockedBatch,
+          customer: s.shopName || '-',
+          place: s.shopOwner || '-',
+          trip: s.note || 'Shop Supply',
+          product: it.name,
+          qty: Number(it.qty) || 0,
+          unit: 'Box (750ml)',
+          rate: Number(it.rate) || getItemRate(it.name)
+        });
+        existingSyncKeys.add(sk);
+        added = true;
+      }
+    });
+  });
+  return added;
+}
+
+async function initStorage(){
+  idb = await openIDB();
+  const ls = lsRead();
+  const ib = await idbGet();
+  const ibRecords = ib && Array.isArray(ib.records) ? ib.records : null;
+  const ibTs = ib && ib.ts ? ib.ts : 0;
+  let chosen = [];
+  if(ls.records && ibRecords){
+    if(ibTs > ls.ts) chosen = ibRecords.slice();
+    else if(ls.ts > ibTs) chosen = ls.records.slice();
+    else chosen = (ibRecords.length > ls.records.length ? ibRecords : ls.records).slice();
+    const ids = new Set(chosen.map(r=>r.id));
+    const other = (ibTs > ls.ts) ? ls.records : ibRecords;
+    other.forEach(r=>{ if(!ids.has(r.id)){chosen.push(r); ids.add(r.id);} });
+    chosen.sort((a,b)=>(b.id||0)-(a.id||0));
+  } else if(ibRecords){ chosen = ibRecords; }
+  else if(ls.records){ chosen = ls.records; }
+  DB_RECORDS = chosen;
+  mergeExternalShopsIntoRecords();
+  persistAll();
+  try{ if(navigator.storage && navigator.storage.persist) await navigator.storage.persist(); }catch(e){}
+}
+function updateStatus(){
+  const a=document.getElementById('stLS'), b=document.getElementById('stIDB'), c=document.getElementById('stCount');
+  if(!a) return;
+  a.textContent = 'LocalStorage: ' + (lsOK?'OK':'ERR'); a.className = lsOK?'ok':'bad';
+  b.textContent = 'IndexedDB: ' + (idbOK?'OK':(idb?'...':'ERR')); b.className = idbOK?'ok':(idb?'':'bad');
+  c.textContent = 'Records: ' + DB_RECORDS.length;
+}
+
+function downloadBlob(blob, filename){
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement('a');
+  a.href = url; a.download = filename;
+  document.body.appendChild(a); a.click(); document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url), 4000);
+}
+function showBackupInfo(){
+  const el = document.getElementById('lastBackupInfo');
+  let t = null; try{t = localStorage.getItem(BACKUP_KEY);}catch(e){}
+  el.textContent = t ? 'Last backup: ' + new Date(parseInt(t,10)).toLocaleString('en-IN') : 'Last backup: never';
+}
+function backupNow(){
+  const payload = {app:'SK_Greens', version:16, exportedAt:new Date().toISOString(), count:DB_RECORDS.length, records:DB_RECORDS, notepad:getNotepad()};
+  const now = new Date();
+  downloadBlob(new Blob([JSON.stringify(payload,null,2)],{type:'application/json'}), `SK_Greens_Backup_${ymdCompact(now)}_${pad2(now.getHours())}${pad2(now.getMinutes())}.json`);
+  try{localStorage.setItem(BACKUP_KEY, String(Date.now()));}catch(e){}
+  showBackupInfo();
+  toast('Backup file downloaded');
+}
+function restoreBackup(ev){
+  const file = ev.target.files && ev.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = ()=>{
+    try{
+      const data = JSON.parse(reader.result);
+      const incoming = Array.isArray(data) ? data : data.records;
+      if(!Array.isArray(incoming)) throw new Error('bad');
+      const valid = incoming.filter(r=>r && r.type && r.product && r.id!=null);
+      if(valid.length===0){alert('No valid records found in this backup file.');ev.target.value='';return;}
+      const replace = confirm(`This file contains ${valid.length} records.\n\nOK = Replace current data completely\nCancel = Merge with current data (safer)`);
+      let result;
+      if(replace){ result = valid.slice(); }
+      else{
+        const ids = new Set(DB_RECORDS.map(r=>r.id));
+        result = DB_RECORDS.concat(valid.filter(r=>!ids.has(r.id)));
+      }
+      result.sort((a,b)=>(b.id||0)-(a.id||0));
+      if(Array.isArray(data.notepad)) localStorage.setItem(NP_KEY, JSON.stringify(data.notepad));
+      setRecords(result);
+      syncLockedBatchCodes(); renderAll(); renderNotepad();
+      toast(`${valid.length} records restored`);
+    }catch(e){
+      alert('Invalid backup file. Please choose an SK Greens JSON backup.');
+    }
+    ev.target.value = '';
+  };
+  reader.onerror = ()=>{alert('Could not read the file.');ev.target.value='';};
+  reader.readAsText(file);
+}
+function csvCell(v){return '"' + String(v==null?'':v).replace(/"/g,'""') + '"';}
+function exportToExcel(){
+  const records = getRecords();
+  if(records.length===0){alert("No data available to export.");return;}
+  const typeName = {PROD:'Production',DISP:'Dispatch',REJ:'Rejection'};
+  let csv = "\uFEFF";
+  csv += "Company Address,\"3/243 Bajanai Koil Street, Selayanur Village, Sunguvarchatram Post, Sriperumbudur Taluk, Kanchipuram District - 602106\"\n\n";
+  csv += "Type,Date,Batch,Customer,Place,Trip,Item,Quantity,Unit,Rejection Reason,Wastage (Kg)\n";
+  records.forEach(r=>{
+    csv += [typeName[r.type]||r.type,r.date||'',r.batch||'',r.customer||'-',r.place||'-',r.trip||'-',pn(r.product),r.qty,r.unit,r.reason||'-',r.wastage||0].map(csvCell).join(',') + "\n";
+  });
+  downloadBlob(new Blob([csv],{type:'text/csv;charset=utf-8;'}), `SK_Greens_Full_Report_${ymdCompact()}.csv`);
+  toast('CSV downloaded');
+}
+
+function unitOptions(){return ALL_UNITS.map(u=>`<option value="${esc(u[0])}">${esc(u[1])}</option>`).join('');}
+function makeChecklistHtml(list,prefix){
+  return list.map((name,i)=>{
+    const id = `${prefix}_${i}`;
+    const selId = `unit_${id}`;
+    return `<div class="item-box" id="box_${id}">
+      <div class="item-top"><input type="checkbox" id="chk_${id}" onchange="toggleBox('${id}')"><label class="item-name" for="chk_${id}">${esc(pn(name))}</label></div>
+      <div class="item-inputs">
+        <input type="number" inputmode="decimal" id="qty_${id}" placeholder="Qty" step="0.01" style="flex:1">
+        <div class="unit-wrap">
+          <select id="${selId}">${unitOptions()}</select>
+          <button type="button" class="add-unit-btn" onclick="addCustomUnit('${selId}')">+ Unit</button>
+        </div>
+      </div></div>`;
+  }).join('');
+}
+function initChecklist(){
+  loadCustomUnits();
+  document.getElementById('prodGreensBox').innerHTML = makeChecklistHtml(GREENS,'PG');
+  document.getElementById('prodVegBox').innerHTML = makeChecklistHtml(VEG,'PV');
+  document.getElementById('dispGreensBox').innerHTML = makeChecklistHtml(GREENS,'DG');
+  document.getElementById('dispVegBox').innerHTML = makeChecklistHtml(VEG,'DV');
+  document.querySelectorAll('.unitSel').forEach(s=>s.innerHTML = unitOptions());
+  document.getElementById('rejProduct').innerHTML = '<option value="">-- Select item --</option>' + [...GREENS,...VEG].map(n=>`<option value="${n}">${esc(pn(n))}</option>`).join('');
+}
+function toggleBox(id){
+  const chk = document.getElementById('chk_'+id), box = document.getElementById('box_'+id);
+  if(!chk||!box) return;
+  if(chk.checked){box.classList.add('active');const q=document.getElementById('qty_'+id);if(q)q.focus();}
+  else box.classList.remove('active');
+}
+function clearChecklistPrefix(prefix,count){
+  for(let i=0;i<count;i++){
+    const id = `${prefix}_${i}`;
+    const chk=document.getElementById('chk_'+id), qty=document.getElementById('qty_'+id), box=document.getElementById('box_'+id);
+    if(chk) chk.checked=false; if(qty) qty.value=""; if(box) box.classList.remove('active');
+  }
+}
+function openPage(p){
+  currentPageKey = p;
+  const map = {prod:'Prod',disp:'Disp',over:'Over',grow:'Grow',note:'Note'};
+  Object.keys(map).forEach(n=>{
+    document.getElementById('page_'+n).classList.toggle('active',p===n);
+    document.getElementById('menu'+map[n]).classList.toggle('active',p===n);
+  });
+  if(mergeExternalShopsIntoRecords()) persistAll();
+  syncLockedBatchCodes(); renderAll(); renderNotepad(); showBackupInfo();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function collectCheckedItems(prefix,list){
+  const items = [];
+  list.forEach((name,i)=>{
+    const id = `${prefix}_${i}`;
+    if(document.getElementById('chk_'+id).checked){
+      const qty = parseFloat(document.getElementById('qty_'+id).value);
+      const unit = document.getElementById('unit_'+id).value;
+      if(!isNaN(qty) && qty>0) items.push({product:name,qty,unit});
+    }
+  });
+  return items;
+}
+function collectOther(p){
+  if(document.getElementById('chk_'+p).checked){
+    const n = document.getElementById('name_'+p).value.trim();
+    const q = parseFloat(document.getElementById('qty_'+p).value);
+    const u = document.getElementById('unit_'+p).value;
+    if(n && !isNaN(q) && q>0) return [{product:n,qty:q,unit:u}];
+  }
+  return [];
+}
+
+function cancelEdit(){
+  editingRecId = null;
+  document.getElementById('btnSaveProd').textContent = '+ Save Production';
+  document.getElementById('btnCancelProdEdit').style.display = 'none';
+  document.getElementById('btnSaveDisp').textContent = '+ Save Dispatch (Two-Way Sync)';
+  document.getElementById('btnCancelDispEdit').style.display = 'none';
+  document.getElementById('btnSaveRej').textContent = '+ Save Rejection';
+  document.getElementById('dispBatchCode').dataset.editing = '';
+  document.getElementById('rejBatchCode').dataset.editing = '';
+  document.getElementById('prodWastage').value = '';
+  clearChecklistPrefix('PG',GREENS.length); clearChecklistPrefix('PV',VEG.length);
+  clearChecklistPrefix('DG',GREENS.length); clearChecklistPrefix('DV',VEG.length);
+  syncLockedBatchCodes();
+}
+
+function editRecord(id){
+  const rec = getRecords().find(r=>r.id===id);
+  if(!rec) return;
+  editingRecId = rec.id;
+
+  if(rec.type === 'PROD'){
+    openPage('prod');
+    document.getElementById('prodDate').value = rec.date || ymd();
+    document.getElementById('prodBatchMode').value = rec.batchMode || (rec.batch==='KATTU'?'KATTU':'AUTO');
+    document.getElementById('prodBatch').readOnly = (document.getElementById('prodBatchMode').value !== 'MANUAL');
+    document.getElementById('prodBatch').value = rec.batch || '';
+    document.getElementById('prodWastage').value = rec.wastage || '';
+    clearChecklistPrefix('PG',GREENS.length); clearChecklistPrefix('PV',VEG.length);
+    const gIdx = GREENS.indexOf(rec.product);
+    const vIdx = VEG.indexOf(rec.product);
+    if(gIdx !== -1){
+      document.getElementById('chk_PG_'+gIdx).checked = true; toggleBox('PG_'+gIdx);
+      document.getElementById('qty_PG_'+gIdx).value = rec.qty; document.getElementById('unit_PG_'+gIdx).value = rec.unit;
+    } else if(vIdx !== -1){
+      document.getElementById('chk_PV_'+vIdx).checked = true; toggleBox('PV_'+vIdx);
+      document.getElementById('qty_PV_'+vIdx).value = rec.qty; document.getElementById('unit_PV_'+vIdx).value = rec.unit;
+    } else {
+      document.getElementById('chk_P_OTHER').checked = true; toggleBox('P_OTHER');
+      document.getElementById('name_P_OTHER').value = rec.product; document.getElementById('qty_P_OTHER').value = rec.qty; document.getElementById('unit_P_OTHER').value = rec.unit;
+    }
+    document.getElementById('btnSaveProd').textContent = 'Update Production';
+    document.getElementById('btnCancelProdEdit').style.display = 'flex';
+  } else if(rec.type === 'DISP'){
+    openPage('disp');
+    document.getElementById('dispDate').value = rec.date || ymd();
+    document.getElementById('dispBatchCode').value = rec.batch || '';
+    document.getElementById('dispBatchCode').dataset.editing = '1';
+    document.getElementById('dispCustomer').value = rec.customer === '-' ? '' : (rec.customer || '');
+    document.getElementById('dispPlace').value = rec.place === '-' ? '' : (rec.place || '');
+    document.getElementById('dispTrip').value = rec.trip === '-' ? '' : (rec.trip || '');
+    document.getElementById('dispRate').value = rec.rate ?? '';
+    clearChecklistPrefix('DG',GREENS.length); clearChecklistPrefix('DV',VEG.length);
+    const gIdx = GREENS.indexOf(rec.product);
+    const vIdx = VEG.indexOf(rec.product);
+    if(gIdx !== -1){
+      document.getElementById('chk_DG_'+gIdx).checked = true; toggleBox('DG_'+gIdx);
+      document.getElementById('qty_DG_'+gIdx).value = rec.qty; document.getElementById('unit_DG_'+gIdx).value = rec.unit;
+    } else if(vIdx !== -1){
+      document.getElementById('chk_DV_'+vIdx).checked = true; toggleBox('DV_'+vIdx);
+      document.getElementById('qty_DV_'+vIdx).value = rec.qty; document.getElementById('unit_DV_'+vIdx).value = rec.unit;
+    } else {
+      document.getElementById('chk_D_OTHER').checked = true; toggleBox('D_OTHER');
+      document.getElementById('name_D_OTHER').value = rec.product; document.getElementById('qty_D_OTHER').value = rec.qty; document.getElementById('unit_D_OTHER').value = rec.unit;
+    }
+    document.getElementById('btnSaveDisp').textContent = 'Update Dispatch';
+    document.getElementById('btnCancelDispEdit').style.display = 'flex';
+  } else if(rec.type === 'REJ'){
+    openPage('prod');
+    document.getElementById('rejBatchCode').value = rec.batch || '';
+    document.getElementById('rejBatchCode').dataset.editing = '1';
+    document.getElementById('rejReason').value = rec.reason === '-' ? '' : (rec.reason || '');
+    document.getElementById('rejProduct').value = rec.product || '';
+    document.getElementById('rejQty').value = rec.qty || '';
+    document.getElementById('rejUnit').value = rec.unit || 'Kg';
+    document.getElementById('btnSaveRej').textContent = 'Update Rejection';
+  }
+}
+
+function saveProduction(){
+  const date = document.getElementById('prodDate').value;
+  const batchMode = document.getElementById('prodBatchMode').value;
+  const batch = document.getElementById('prodBatch').value.trim();
+  const wastage = parseFloat(document.getElementById('prodWastage').value) || 0;
+  const all = [...collectCheckedItems('PG',GREENS),...collectCheckedItems('PV',VEG),...collectOther('P_OTHER')];
+  if(!date || !batch || all.length===0){alert("Select a date, tick at least one item and enter its quantity.");return;}
+  let records = getRecords().slice();
+  if(editingRecId !== null){
+    const existing = records.find(r=>r.id===editingRecId);
+    records = records.filter(r=>r.id!==editingRecId);
+    const it = all[0];
+    records.unshift({id:editingRecId,type:'PROD',date,batch,batchMode,product:it.product,qty:it.qty,unit:it.unit,wastage,syncGroupId:existing&&existing.syncGroupId});
+    editingRecId = null;
+  } else {
+    const base = Date.now();
+    all.forEach((it,idx)=>{
+      records.unshift({id:base+idx,type:'PROD',date,batch,batchMode,product:it.product,qty:it.qty,unit:it.unit,wastage:idx===0?wastage:0});
+    });
+  }
+  setRecords(records);
+  cancelEdit();
+  renderAll();
+  toast(`Production saved (${batch})`);
+}
+
+function saveRejection(){
+  const batch = document.getElementById('rejBatchCode').value || getLatestProdBatchForDate(document.getElementById('prodDate').value);
+  const reason = document.getElementById('rejReason').value.trim() || '-';
+  const product = document.getElementById('rejProduct').value;
+  const qty = parseFloat(document.getElementById('rejQty').value);
+  const unit = document.getElementById('rejUnit').value;
+  const date = document.getElementById('prodDate').value || ymd();
+  if(!product || isNaN(qty) || qty<=0){alert("Select the rejected item and enter a valid quantity.");return;}
+  let records = getRecords().slice();
+  if(editingRecId !== null){
+    records = records.filter(r=>r.id!==editingRecId);
+    records.unshift({id:editingRecId,type:'REJ',date,batch,product,qty,unit,reason});
+    editingRecId = null;
+  } else {
+    records.unshift({id:Date.now(),type:'REJ',date,batch,product,qty,unit,reason});
+  }
+  setRecords(records);
+  document.getElementById('rejReason').value=""; document.getElementById('rejProduct').value=""; document.getElementById('rejQty').value="";
+  cancelEdit();
+  renderAll();
+  toast('Rejection saved');
+}
+
+function saveDispatch(){
+  const date = document.getElementById('dispDate').value || ymd();
+  const batch = document.getElementById('dispBatchCode').value || getLatestProdBatchForDate(date);
+  const customer = document.getElementById('dispCustomer').value.trim() || '-';
+  const place = document.getElementById('dispPlace').value.trim() || '-';
+  const trip = document.getElementById('dispTrip').value.trim() || '-';
+  const rateRaw = parseFloat(document.getElementById('dispRate').value);
+  const all = [...collectCheckedItems('DG',GREENS),...collectCheckedItems('DV',VEG),...collectOther('D_OTHER')];
+  if(!date || all.length===0){alert("Select a date, tick the items being sent and enter their quantity.");return;}
+  let records = getRecords().slice();
+  if(editingRecId !== null){
+    const prev = records.find(r=>r.id===editingRecId);
+    records = records.filter(r=>r.id!==editingRecId);
+    const it = all[0];
+    const itemRate = (!isNaN(rateRaw) && rateRaw >= 0) ? rateRaw : getItemRate(it.product);
+    records.unshift({id:editingRecId,type:'DISP',date,batch,customer,place,trip,product:it.product,qty:it.qty,unit:it.unit,rate:itemRate,syncGroupId:(prev&&prev.syncGroupId)||('DSPGRP_'+editingRecId)});
+    editingRecId = null;
+  } else {
+    const base = Date.now();
+    const syncGroupId = 'DSPGRP_' + base;
+    all.forEach((it,idx)=>{
+      const itemRate = (!isNaN(rateRaw) && rateRaw >= 0) ? rateRaw : getItemRate(it.product);
+      records.unshift({id:base+idx,type:'DISP',date,batch,customer,place,trip,product:it.product,qty:it.qty,unit:it.unit,rate:itemRate,syncGroupId});
+    });
+  }
+  setRecords(records);
+  document.getElementById('dispCustomer').value=""; document.getElementById('dispPlace').value=""; document.getElementById('dispTrip').value=""; document.getElementById('dispRate').value="";
+  cancelEdit();
+  renderAll();
+  toast(`Dispatch saved (${batch}) & synced`);
+}
+
+function clearFilters(section){
+  if(section==='prod'){
+    document.getElementById('fProdDate').value=''; document.getElementById('fProdBatch').value=''; document.getElementById('fProdItem').value='';
+  } else if(section==='disp'){
+    document.getElementById('fDispDate').value=''; document.getElementById('fDispBatch').value=''; document.getElementById('fDispItem').value='';
+  }
+  renderAll();
+}
+
+function addUnitMap(m,u,v){if(!m[u])m[u]=0;m[u]+=v;}
+function formatUnitMap(m){
+  const e = Object.entries(m).filter(([,v])=>Math.abs(v)>0.001);
+  if(e.length===0) return "0 Kg";
+  return e.map(([u,v])=>`${Number(v.toFixed(2))} ${u}`).join(" + ");
+}
+function unitToApproxKg(qty, unit){
+  const q = Number(qty) || 0;
+  if(unit === 'Kg') return q;
+  const gMatch = String(unit||'').match(/(\d+(?:\.\d+)?)\s*g/i);
+  if(gMatch) return q * (parseFloat(gMatch[1]) / 1000);
+  return q;
+}
+function getYesterdayStr(s){
+  const d = new Date(s+"T00:00:00"); d.setDate(d.getDate()-1);
+  return ymd(d);
+}
+
+function renderAll(){
+  const records = getRecords();
+
+  const fPD = (document.getElementById('fProdDate')||{}).value || '';
+  const fPB = ((document.getElementById('fProdBatch')||{}).value || '').trim().toLowerCase();
+  const fPI = ((document.getElementById('fProdItem')||{}).value || '').trim().toLowerCase();
+  const pList = records.filter(r=>r.type==='PROD').filter(r=>{
+    if(fPD && r.date!==fPD) return false;
+    if(fPB && !String(r.batch||'').toLowerCase().includes(fPB)) return false;
+    if(fPI && !pn(r.product).toLowerCase().includes(fPI) && !String(r.product).toLowerCase().includes(fPI)) return false;
+    return true;
+  });
+  document.getElementById('prodTableBody').innerHTML = pList.length===0
+    ? `<tr><td colspan="6" style="text-align:center;color:#90a4ae">No records</td></tr>`
+    : pList.map(r=>`<tr><td>${dmy(r.date)}</td><td><span class="badge">${esc(r.batch)}</span></td><td><b>${esc(pn(r.product))}</b></td><td>${r.qty} ${esc(r.unit)}</td><td>${r.wastage>0?r.wastage+' Kg':'-'}</td><td class="del-col"><div class="act-btns"><button class="edit-btn" onclick="editRecord(${r.id})">Edit</button><button class="del-btn" onclick="deleteRec(${r.id})">X</button></div></td></tr>`).join('');
+
+  const rList = records.filter(r=>r.type==='REJ');
+  document.getElementById('rejTableBody').innerHTML = rList.length===0
+    ? `<tr><td colspan="5" style="text-align:center;color:#90a4ae">No rejections</td></tr>`
+    : rList.map(r=>`<tr><td><span class="badge">${esc(r.batch)}</span></td><td><b>${esc(pn(r.product))}</b></td><td>${r.qty} ${esc(r.unit)}</td><td>${esc(r.reason||'-')}</td><td class="del-col"><div class="act-btns"><button class="edit-btn" onclick="editRecord(${r.id})">Edit</button><button class="del-btn" onclick="deleteRec(${r.id})">X</button></div></td></tr>`).join('');
+
+  const fDD = (document.getElementById('fDispDate')||{}).value || '';
+  const fDB = ((document.getElementById('fDispBatch')||{}).value || '').trim().toLowerCase();
+  const fDI = ((document.getElementById('fDispItem')||{}).value || '').trim().toLowerCase();
+  const dList = records.filter(r=>r.type==='DISP').filter(r=>{
+    if(fDD && r.date!==fDD) return false;
+    if(fDB && !String(r.batch||'').toLowerCase().includes(fDB)) return false;
+    if(fDI && !(`${r.customer||''} ${r.place||''} ${pn(r.product)} ${r.product}`).toLowerCase().includes(fDI)) return false;
+    return true;
+  });
+  document.getElementById('dispTableBody').innerHTML = dList.length===0
+    ? `<tr><td colspan="8" style="text-align:center;color:#90a4ae">No dispatches</td></tr>`
+    : dList.map(r=>`<tr><td>${dmy(r.date)}</td><td><span class="badge">${esc(r.batch || '-')}</span></td><td><b>${esc(r.customer||'-')}</b></td><td>${esc(r.place||'-')}</td><td>${esc(r.trip||'-')}</td><td>${esc(pn(r.product))}</td><td>${r.qty} ${esc(r.unit)}</td><td class="del-col"><div class="act-btns"><button class="edit-btn" onclick="editRecord(${r.id})">Edit</button><button class="del-btn" onclick="deleteRec(${r.id})">X</button></div></td></tr>`).join('');
+
+  const sumDate = (document.getElementById('stockSummaryDate') && document.getElementById('stockSummaryDate').value) || ymd();
+  const todayProdU = {}, todayDispU = {}, todayRejU = {};
+  let todayWasteKg = 0;
+  const totalProdUnits={}, totalDispUnits={}, totalRejUnits={};
+  let totalWasteKg = 0;
+  const matrix = {};
+  const ensureKey = (product,unit)=>{const k=`${product}||${unit}`;if(!matrix[k])matrix[k]={product,unit,prod:0,disp:0,rej:0};return matrix[k];};
+  const dayMap = {};
+  const ensureDay = dt=>{if(!dayMap[dt])dayMap[dt]={date:dt,prodKg:0,dispKg:0,rejKg:0,prodUnits:{},dispUnits:{}};return dayMap[dt];};
+  const rank = {};
+  const ensureRank = n=>{if(!rank[n])rank[n]={product:n,dispScore:0,prodScore:0,dispUnits:{}};return rank[n];};
+  [...GREENS,...VEG].forEach(n=>ensureRank(n));
+
+  records.forEach(r=>{
+    const entry = ensureKey(r.product,r.unit);
+    const day = ensureDay(r.date);
+    const pr = ensureRank(r.product);
+    const q = unitToApproxKg(r.qty, r.unit);
+    const isSelectedDay = r.date === sumDate;
+    if(r.type==='PROD'){
+      entry.prod += r.qty; totalWasteKg += (r.wastage||0);
+      addUnitMap(totalProdUnits,r.unit,r.qty); addUnitMap(day.prodUnits,r.unit,r.qty);
+      day.prodKg += q; day.rejKg += (r.wastage||0); pr.prodScore += q;
+      if(isSelectedDay){ addUnitMap(todayProdU, r.unit, r.qty); todayWasteKg += (r.wastage||0); }
+    } else if(r.type==='DISP'){
+      entry.disp += r.qty;
+      addUnitMap(totalDispUnits,r.unit,r.qty); addUnitMap(day.dispUnits,r.unit,r.qty);
+      day.dispKg += q; pr.dispScore += q; addUnitMap(pr.dispUnits,r.unit,r.qty);
+      if(isSelectedDay){ addUnitMap(todayDispU, r.unit, r.qty); }
+    } else if(r.type==='REJ'){
+      entry.rej += r.qty; addUnitMap(totalRejUnits,r.unit,r.qty); day.rejKg += q;
+      if(isSelectedDay){ addUnitMap(todayRejU, r.unit, r.qty); }
+    }
+  });
+
+  const todayBalU = {};
+  const allTodayUnits = new Set([...Object.keys(todayProdU), ...Object.keys(todayDispU), ...Object.keys(todayRejU)]);
+  allTodayUnits.forEach(u=>{
+    const bal = Math.max(0, (todayProdU[u]||0) - (todayDispU[u]||0) - (todayRejU[u]||0));
+    if(bal > 0) addUnitMap(todayBalU, u, bal);
+  });
+  const todayRejWaste = Object.assign({}, todayRejU);
+  if(todayWasteKg > 0) addUnitMap(todayRejWaste, 'Waste Kg', todayWasteKg);
+
+  document.getElementById('todayProdSummary').innerText = formatUnitMap(todayProdU);
+  document.getElementById('todayDispSummary').innerText = formatUnitMap(todayDispU);
+  document.getElementById('todayBalSummary').innerText = formatUnitMap(todayBalU);
+  document.getElementById('todayRejSummary').innerText = formatUnitMap(todayRejWaste);
+
+  const waitingUnits = {}, chips = [];
+  Object.values(matrix).forEach(m=>{
+    const bal = Math.max(0, m.prod - m.disp - m.rej);
+    m.bal = bal;
+    if(bal>0){addUnitMap(waitingUnits,m.unit,bal); chips.push(`<span class="stock-chip">${esc(pn(m.product))}: <b>${Number(bal.toFixed(2))} ${esc(m.unit)}</b></span>`);}
+  });
+  const rejWaste = Object.assign({},totalRejUnits);
+  if(totalWasteKg>0) addUnitMap(rejWaste,'Waste Kg',totalWasteKg);
+
+  document.getElementById('ovProdSummary').innerText = formatUnitMap(totalProdUnits);
+  document.getElementById('ovDispSummary').innerText = formatUnitMap(totalDispUnits);
+  document.getElementById('ovWaitSummary').innerText = formatUnitMap(waitingUnits);
+  document.getElementById('ovRejSummary').innerText = formatUnitMap(rejWaste);
+
+  document.getElementById('dispAvailableBanner').innerHTML = chips.length>0
+    ? `<b>Current plant stock (Waiting / Available):</b><br>${chips.join('')}`
+    : `<b>Current plant stock (Waiting / Available):</b> No stock available.`;
+
+  const fStock = ((document.getElementById('fStockItem')||{}).value || '').trim().toLowerCase();
+  const rows = Object.values(matrix).filter(m=>!fStock || pn(m.product).toLowerCase().includes(fStock) || m.product.toLowerCase().includes(fStock));
+  document.getElementById('overallStockBody').innerHTML = rows.length===0
+    ? `<tr><td colspan="5" style="text-align:center;color:#90a4ae">No data</td></tr>`
+    : rows.map(m=>`<tr><td><b>${esc(pn(m.product))}</b></td><td>${Number(m.prod.toFixed(2))} ${esc(m.unit)}</td><td>${Number(m.disp.toFixed(2))} ${esc(m.unit)}</td><td>${Number(m.rej.toFixed(2))} ${esc(m.unit)}</td><td><span class="stock-pill">${Number(m.bal.toFixed(2))} ${esc(m.unit)}</span></td></tr>`).join('');
+
+  const ranked = Object.values(rank).sort((a,b)=>b.dispScore-a.dispScore);
+  const active = ranked.filter(i=>i.dispScore>0);
+  const maxDisp = active.length>0 ? active[0].dispScore : 0;
+  const high=[], common=[], low=[];
+  ranked.forEach(i=>{
+    if(i.dispScore===0) low.push(i);
+    else if(maxDisp>0 && i.dispScore>=maxDisp*0.65) high.push(i);
+    else if(maxDisp>0 && i.dispScore>=maxDisp*0.2) common.push(i);
+    else low.push(i);
+  });
+  const highEl=document.getElementById('highSellingList'), commonEl=document.getElementById('commonSellingList'), lowEl=document.getElementById('lowSellingList');
+  if(active.length===0){
+    highEl.innerHTML = `<div style="font-size:12px;color:#78909c">No dispatch / sales records yet.</div>`;
+    commonEl.innerHTML = `<div style="font-size:12px;color:#78909c">The common-selling list will appear here after dispatches.</div>`;
+    lowEl.innerHTML = ranked.map(it=>`<div class="tier-item"><span><b>${esc(pn(it.product))}</b> ${it.prodScore>0?`(Production: ${Number(it.prodScore.toFixed(1))} Kg)`:''}</span><span class="tier-tag tag-low">Not sold yet</span></div>`).join('');
+  } else {
+    highEl.innerHTML = high.length>0 ? high.map(it=>`<div class="tier-item"><span><b>${esc(pn(it.product))}</b></span><span class="tier-tag tag-high">${esc(formatUnitMap(it.dispUnits))} (High)</span></div>`).join('') : `<div style="font-size:12px;color:#78909c">-</div>`;
+    commonEl.innerHTML = common.length>0 ? common.map(it=>`<div class="tier-item"><span><b>${esc(pn(it.product))}</b></span><span class="tier-tag tag-common">${esc(formatUnitMap(it.dispUnits))} (Common)</span></div>`).join('') : `<div style="font-size:12px;color:#78909c">No other steady-selling items.</div>`;
+    lowEl.innerHTML = low.length>0 ? low.map(it=>`<div class="tier-item"><span><b>${esc(pn(it.product))}</b> ${it.prodScore>0?`(Production: ${Number(it.prodScore.toFixed(1))} Kg)`:''}</span><span class="tier-tag tag-low">${it.dispScore>0?esc(formatUnitMap(it.dispUnits))+' (Low)':'Not sold'}</span></div>`).join('') : `<div style="font-size:12px;color:#1b5e20">All items are selling well!</div>`;
+  }
+
+  const refDate = document.getElementById('growthRefDate').value || ymd();
+  const yestDate = getYesterdayStr(refDate);
+  const tO = dayMap[refDate] || {prodKg:0,dispKg:0,prodUnits:{},dispUnits:{}};
+  const yO = dayMap[yestDate] || {prodKg:0,dispKg:0,prodUnits:{},dispUnits:{}};
+  const prodDiff = tO.prodKg - yO.prodKg, dispDiff = tO.dispKg - yO.dispKg;
+  const growthPct = yO.prodKg>0 ? (prodDiff/yO.prodKg*100) : (tO.prodKg>0 ? 100 : 0);
+
+  document.getElementById('gTodayProd').innerText = formatUnitMap(tO.prodUnits);
+  document.getElementById('gTodayDisp').innerText = formatUnitMap(tO.dispUnits);
+  document.getElementById('gYestProd').innerText = formatUnitMap(yO.prodUnits);
+  document.getElementById('gYestDisp').innerText = formatUnitMap(yO.dispUnits);
+  document.getElementById('gYestDateLabel').innerText = `Previous day (${dmy(yestDate)})`;
+
+  const pD = document.getElementById('gTodayProdDiff');
+  if(prodDiff>0){pD.className="diff-sub diff-up";pD.innerText=`+${prodDiff.toFixed(1)} Kg more than previous day`;}
+  else if(prodDiff<0){pD.className="diff-sub diff-down";pD.innerText=`${Math.abs(prodDiff).toFixed(1)} Kg less than previous day`;}
+  else{pD.className="diff-sub diff-flat";pD.innerText=`Same as previous day (0 Kg)`;}
+  const dD = document.getElementById('gTodayDispDiff');
+  if(dispDiff>0){dD.className="diff-sub diff-up";dD.innerText=`+${dispDiff.toFixed(1)} Kg more dispatch than previous day`;}
+  else if(dispDiff<0){dD.className="diff-sub diff-down";dD.innerText=`${Math.abs(dispDiff).toFixed(1)} Kg less than previous day`;}
+  else{dD.className="diff-sub diff-flat";dD.innerText=`Same as previous day (0 Kg)`;}
+  document.getElementById('gGrowthRateLabel').innerText = `Growth: ${growthPct>=0?'+':''}${growthPct.toFixed(1)}%`;
+
+  const asc = Object.values(dayMap).sort((a,b)=>a.date.localeCompare(b.date));
+  const maxVal = Math.max(1,...asc.map(d=>Math.max(d.prodKg,d.dispKg)));
+  const cc = document.getElementById('growthChartContainer');
+  if(asc.length===0){
+    cc.innerHTML = `<div style="text-align:center;color:#90a4ae;font-size:12.5px;padding:12px">The chart appears automatically after you add production and dispatch entries.</div>`;
+  } else {
+    cc.innerHTML = asc.map((d,idx)=>{
+      const prev = idx>0 ? asc[idx-1].prodKg : 0, delta = d.prodKg-prev;
+      const badge = idx===0 ? `<span style="color:#546e7a">First day</span>` : (delta>=0 ? `<span style="color:#1b5e20">+${delta.toFixed(1)} Kg</span>` : `<span style="color:#c62828">${delta.toFixed(1)} Kg</span>`);
+      const pP = Math.min(100,d.prodKg/maxVal*100), dP = Math.min(100,d.dispKg/maxVal*100);
+      return `<div class="chart-row"><div class="chart-date-line"><span>${dmy(d.date)}</span><span>${badge}</span></div>
+        <div style="font-size:11px;color:#1b5e20;margin-bottom:2px">Production: ${d.prodKg.toFixed(1)} Kg</div>
+        <div class="bar-track"><div class="bar-fill-prod" style="width:${pP}%"></div></div>
+        <div style="font-size:11px;color:#01579b;margin-bottom:2px">Dispatch / Sales: ${d.dispKg.toFixed(1)} Kg</div>
+        <div class="bar-track"><div class="bar-fill-disp" style="width:${dP}%"></div></div></div>`;
+    }).join('');
+  }
+
+  const gb = document.getElementById('growthTableBody');
+  if(asc.length===0){
+    gb.innerHTML = `<tr><td colspan="5" style="text-align:center;color:#90a4ae">No data</td></tr>`;
+  } else {
+    gb.innerHTML = [...asc].reverse().map(d=>{
+      const py = dayMap[getYesterdayStr(d.date)];
+      const diff = d.prodKg - (py ? py.prodKg : 0);
+      const txt = diff>0 ? `<span style="color:#1b5e20;font-weight:700">+${diff.toFixed(1)} Kg</span>` : (diff<0 ? `<span style="color:#c62828;font-weight:700">${diff.toFixed(1)} Kg</span>` : `0 Kg`);
+      return `<tr><td><b>${dmy(d.date)}</b></td><td>${d.prodKg.toFixed(1)} Kg</td><td>${txt}</td><td>${d.dispKg.toFixed(1)} Kg</td><td>${d.rejKg.toFixed(1)} Kg</td></tr>`;
+    }).join('');
+  }
+  updateStatus();
+}
+
+// Notepad + Canvas + Reminders
+const npCanvas = document.getElementById('npCanvas');
+const npCtx = npCanvas.getContext('2d');
+let npDrawing = false, npHasSketch = false;
+
+function npPos(e){
+  const r = npCanvas.getBoundingClientRect();
+  const sx = npCanvas.width / r.width, sy = npCanvas.height / r.height;
+  const t = e.touches ? e.touches[0] : e;
+  return {x:(t.clientX - r.left)*sx, y:(t.clientY - r.top)*sy};
+}
+function npStart(e){
+  npDrawing = true; npHasSketch = true;
+  const p = npPos(e);
+  npCtx.beginPath(); npCtx.moveTo(p.x, p.y);
+  npCtx.strokeStyle = document.getElementById('npColor').value;
+  npCtx.lineWidth = parseInt(document.getElementById('npSize').value,10);
+  npCtx.lineCap = 'round'; npCtx.lineJoin = 'round';
+  if(e.cancelable) e.preventDefault();
+}
+function npMove(e){
+  if(!npDrawing) return;
+  const p = npPos(e); npCtx.lineTo(p.x, p.y); npCtx.stroke();
+  if(e.cancelable) e.preventDefault();
+}
+function npEnd(){npDrawing = false;}
+npCanvas.addEventListener('mousedown', npStart);
+npCanvas.addEventListener('mousemove', npMove);
+window.addEventListener('mouseup', npEnd);
+npCanvas.addEventListener('touchstart', npStart, {passive:false});
+npCanvas.addEventListener('touchmove', npMove, {passive:false});
+npCanvas.addEventListener('touchend', npEnd);
+
+function clearNpCanvas(){npCtx.clearRect(0,0,npCanvas.width,npCanvas.height); npHasSketch=false;}
+function getNotepad(){try{return JSON.parse(localStorage.getItem(NP_KEY)||'[]');}catch(e){return [];}}
+function saveNotepadEntry(){
+  const date = document.getElementById('npDate').value || ymd();
+  const status = document.getElementById('npStatus').value;
+  const col1 = document.getElementById('npCol1').value.trim();
+  const col2 = document.getElementById('npCol2').value.trim();
+  const remDate = document.getElementById('npRemDate').value;
+  const remTime = document.getElementById('npRemTime').value;
+  const details = document.getElementById('npDetails').value.trim();
+  const sketch = npHasSketch ? npCanvas.toDataURL('image/png') : '';
+  if(!details && !sketch && !col1 && !col2){alert('Write details or draw something.');return;}
+  const list = getNotepad();
+  const row = {id:editingNpId||Date.now(), date, status, col1, col2, remDate, remTime, details, sketch};
+  if(editingNpId){const i = list.findIndex(x=>x.id===editingNpId); if(i!==-1) list[i]=row;}
+  else list.unshift(row);
+  localStorage.setItem(NP_KEY, JSON.stringify(list));
+  resetNotepadForm(); renderNotepad(); toast('Notepad row saved');
+  checkDueReminders();
+}
+function editNotepadEntry(id){
+  const item = getNotepad().find(x=>x.id===id); if(!item) return;
+  editingNpId = item.id;
+  document.getElementById('npDate').value = item.date;
+  document.getElementById('npStatus').value = item.status;
+  document.getElementById('npCol1').value = item.col1;
+  document.getElementById('npCol2').value = item.col2;
+  document.getElementById('npRemDate').value = item.remDate || '';
+  document.getElementById('npRemTime').value = item.remTime || '';
+  document.getElementById('npDetails').value = item.details;
+  clearNpCanvas();
+  if(item.sketch){
+    const img = new Image();
+    img.onload = ()=>{npCtx.drawImage(img,0,0,npCanvas.width,npCanvas.height); npHasSketch=true;};
+    img.src = item.sketch;
+  }
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function deleteNotepadEntry(id){
+  if(!confirm('Delete this notepad row?')) return;
+  localStorage.setItem(NP_KEY, JSON.stringify(getNotepad().filter(x=>x.id!==id)));
+  renderNotepad();
+}
+function resetNotepadForm(){
+  editingNpId = null;
+  document.getElementById('npDate').value = ymd();
+  document.getElementById('npStatus').value = 'Pending';
+  document.getElementById('npCol1').value = '';
+  document.getElementById('npCol2').value = '';
+  document.getElementById('npRemDate').value = '';
+  document.getElementById('npRemTime').value = '';
+  document.getElementById('npDetails').value = '';
+  clearNpCanvas();
+}
+function clearNpFilters(){
+  document.getElementById('fNpDate').value='';
+  document.getElementById('fNpStatus').value='';
+  document.getElementById('fNpText').value='';
+  renderNotepad();
+}
+function renderNotepad(){
+  const fD = (document.getElementById('fNpDate')||{}).value||'';
+  const fS = (document.getElementById('fNpStatus')||{}).value||'';
+  const fT = ((document.getElementById('fNpText')||{}).value||'').trim().toLowerCase();
+  const rows = getNotepad().filter(x=>{
+    if(fD && x.date!==fD) return false;
+    if(fS && x.status!==fS) return false;
+    if(fT && !(`${x.details} ${x.col1} ${x.col2}`.toLowerCase().includes(fT))) return false;
+    return true;
+  });
+  const tb = document.getElementById('npTableBody');
+  if(!tb) return;
+  tb.innerHTML = rows.length===0
+    ? `<tr><td colspan="9" style="text-align:center;color:#90a4ae">No notes</td></tr>`
+    : rows.map((r,i)=>{
+      const remTxt = (r.remDate && r.remTime) ? `${dmy(r.remDate)}<br>${r.remTime}` : '-';
+      const icsBtn = (r.remDate && r.remTime) ? `<button class="ics-btn" title="Calendar .ics" onclick="downloadReminderICS(${r.id})">Cal</button>` : '';
+      return `<tr><td>${i+1}</td><td>${dmy(r.date)}</td><td>${esc(r.details||'-')}</td><td>${r.sketch?`<img class="np-thumb" src="${r.sketch}" alt="sketch">`:'-'}</td><td>${esc(r.col1||'-')}</td><td>${esc(r.col2||'-')}</td><td>${remTxt}</td><td><span class="badge">${esc(r.status)}</span></td><td class="del-col"><div class="act-btns">${icsBtn}<button class="edit-btn" onclick="editNotepadEntry(${r.id})">Edit</button><button class="del-btn" onclick="deleteNotepadEntry(${r.id})">X</button></div></td></tr>`;
+    }).join('');
+}
+
+async function enableReminderPermission(){
+  if(!('Notification' in window)){
+    toast('Browser Notification unavailable; In-App Alert active.');
+    return;
+  }
+  const perm = await Notification.requestPermission();
+  toast(perm==='granted' ? 'Notification Alert Enabled!' : 'In-App Alert will still work.');
+}
+function playReminderBeep(){
+  try{
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if(!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine'; osc.frequency.value = 880; gain.gain.value = 0.15;
+    osc.connect(gain); gain.connect(ctx.destination);
+    osc.start();
+    setTimeout(()=>{osc.stop(); ctx.close();}, 350);
+  }catch(e){}
+}
+function triggerReminderAlert(item){
+  playReminderBeep();
+  toast(`Reminder: ${item.details || item.col1 || 'Notepad item'}`);
+  if('Notification' in window && Notification.permission === 'granted'){
+    try{
+      new Notification('SK Greens - Notepad Reminder', {
+        body: `${dmy(item.remDate)} ${item.remTime} • ${item.details || item.col1 || 'Check note'}`,
+        tag: 'skg_np_' + item.id
+      });
+    }catch(e){}
+  }
+}
+function checkDueReminders(){
+  const now = new Date();
+  const nowKey = `${ymd(now)}T${pad2(now.getHours())}:${pad2(now.getMinutes())}`;
+  let fired = {};
+  try{ fired = JSON.parse(localStorage.getItem(NP_REM_FIRED_KEY)||'{}'); }catch(e){}
+  let changed = false;
+  getNotepad().forEach(item=>{
+    if(!item.remDate || !item.remTime || item.status === 'Done') return;
+    const target = `${item.remDate}T${item.remTime}`;
+    const fireId = `${item.id}_${target}`;
+    if(target <= nowKey && !fired[fireId]){
+      fired[fireId] = true; changed = true;
+      triggerReminderAlert(item);
+    }
+  });
+  if(changed){
+    try{ localStorage.setItem(NP_REM_FIRED_KEY, JSON.stringify(fired)); }catch(e){}
+  }
+}
+function downloadReminderICS(id){
+  const item = getNotepad().find(x=>x.id===id);
+  if(!item || !item.remDate || !item.remTime){alert('Set Reminder Date & Time first.');return;}
+  const stamp = `${item.remDate.replace(/-/g,'')}T${item.remTime.replace(':','')}00`;
+  const summary = (item.details || item.col1 || 'SK Greens Note').replace(/[\r\n]/g,' ');
+  const ics = [
+    'BEGIN:VCALENDAR','VERSION:2.0','BEGIN:VEVENT',
+    `UID:skg-np-${item.id}@skgreens`,
+    `DTSTART:${stamp}`,
+    `SUMMARY:SK Greens: ${summary}`,
+    'END:VEVENT','END:VCALENDAR'
+  ].join('\r\n');
+  downloadBlob(new Blob([ics],{type:'text/calendar;charset=utf-8'}), `SKG_Reminder_${item.id}.ics`);
+}
+
+function deleteRec(id){
+  if(confirm("Delete this entry?")){
+    setRecords(getRecords().filter(r=>r.id!==id));
+    syncLockedBatchCodes(); renderAll();
+  }
+}
+function clearAllData(){
+  if(confirm("WARNING: All data will be deleted!\nHave you taken a backup first? Continue?")){
+    setRecords([]);
+    localStorage.removeItem(NP_KEY);
+    localStorage.removeItem(NP_REM_FIRED_KEY);
+    syncLockedBatchCodes(); renderAll(); renderNotepad();
+  }
+}
+
+let deferredPrompt = null;
+function isStandalone(){
+  return (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) || window.navigator.standalone === true;
+}
+function setupPWA(){
+  try{
+    const svg = "<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'><rect width='512' height='512' rx='96' fill='#1b5e20'/><path d='M256 96c-90 40-130 120-100 210 30 90 120 110 200 60 60-40 70-130 20-200-30-40-70-60-120-70z' fill='#66bb6a'/><path d='M256 420V230M256 300c-30-20-50-50-60-80M256 340c30-20 50-50 60-80' stroke='#1b5e20' stroke-width='18' fill='none' stroke-linecap='round'/></svg>";
+    const svgUri = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
+    const manifest = {
+      name:"SK Greens - Plant Stock & Sales", short_name:"SK Greens",
+      description:"Sri Karthikeya Agro Foods - Production, Dispatch, Stock, Sales & Notepad",
+      start_url:"./", scope:"./", display:"standalone", orientation:"portrait",
+      background_color:"#f4f7f5", theme_color:"#1b5e20", lang:"en",
+      icons:[{src:svgUri,sizes:"any",type:"image/svg+xml",purpose:"any"},{src:svgUri,sizes:"512x512",type:"image/svg+xml",purpose:"maskable"}]
+    };
+    document.getElementById('manifestLink').setAttribute('href','data:application/manifest+json;charset=utf-8,' + encodeURIComponent(JSON.stringify(manifest)));
+    const img = new Image();
+    img.onload = ()=>{
+      try{
+        const c = document.createElement('canvas'); c.width = 180; c.height = 180;
+        const ctx = c.getContext('2d'); ctx.fillStyle = '#1b5e20'; ctx.fillRect(0,0,180,180); ctx.drawImage(img,0,0,180,180);
+        document.getElementById('appleIcon').setAttribute('href', c.toDataURL('image/png'));
+      }catch(e){}
+    };
+    img.src = svgUri;
+  }catch(e){}
+
+  let dismissed = false;
+  try{ dismissed = localStorage.getItem(BANNER_KEY) === '1'; }catch(e){}
+  if(!isStandalone() && !dismissed){ document.getElementById('installBanner').classList.add('show'); }
+
+  window.addEventListener('beforeinstallprompt', e=>{
+    e.preventDefault(); deferredPrompt = e;
+    document.getElementById('installBtn').style.display = 'block';
+    if(!isStandalone()) document.getElementById('installBanner').classList.add('show');
+  });
+  window.addEventListener('appinstalled', ()=>{
+    deferredPrompt = null; document.getElementById('installBanner').classList.remove('show'); toast('App installed');
+  });
+}
+function installApp(){
+  if(!deferredPrompt){openGuide();return;}
+  deferredPrompt.prompt();
+  deferredPrompt.userChoice.finally(()=>{deferredPrompt = null; document.getElementById('installBtn').style.display = 'none';});
+}
+function dismissBanner(){document.getElementById('installBanner').classList.remove('show'); try{localStorage.setItem(BANNER_KEY,'1');}catch(e){}}
+function openGuide(){document.getElementById('guideModal').classList.add('show');}
+function closeGuide(){document.getElementById('guideModal').classList.remove('show');}
+
+async function liveSyncFromStorage(){
+  const ls = lsRead();
+  if(ls.records){
+    DB_RECORDS = ls.records;
+    if(mergeExternalShopsIntoRecords()) persistAll();
+    syncLockedBatchCodes(); renderAll(); renderNotepad();
+  }
+}
+
+window.addEventListener('load', async function(){
+  startLiveClock();
+  setupPWA();
+  initChecklist();
+  const today = ymd();
+  document.getElementById('prodDate').value = today;
+  document.getElementById('dispDate').value = today;
+  document.getElementById('npDate').value = today;
+  document.getElementById('stockSummaryDate').value = today;
+  document.getElementById('growthRefDate').value = today;
+  await initStorage();
+  syncLockedBatchCodes(); renderAll(); renderNotepad(); showBackupInfo();
+  checkDueReminders();
+  setInterval(checkDueReminders, 20000);
+  window.addEventListener('storage', (e)=>{
+    if(e.key === STORAGE_KEY || e.key === LS_SHOPS_V9 || e.key === LS_SHOPS_V8 || e.key === NP_KEY) liveSyncFromStorage();
+  });
+  window.addEventListener('focus', ()=>{ liveSyncFromStorage(); checkDueReminders(); });
+});
+document.addEventListener('visibilitychange', ()=>{
+  if(document.visibilityState==='hidden' && DB_RECORDS.length) persistAll();
+  else if(document.visibilityState==='visible'){ liveSyncFromStorage(); checkDueReminders(); }
+});
+</script>
+</body>
+</html>
